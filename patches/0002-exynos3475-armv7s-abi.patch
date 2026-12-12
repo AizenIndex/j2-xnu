@@ -1,0 +1,16 @@
+diff --git a/osfmk/arm/proc_reg.h b/osfmk/arm/proc_reg.h
+index 28a99e3..74c1cf7 100644
+--- a/osfmk/arm/proc_reg.h
++++ b/osfmk/arm/proc_reg.h
+@@ -83,7 +83,11 @@
+ 
+ #if defined (ARMA7)
+ #define __ARM_ARCH__    7
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++#define __ARM_SUB_ARCH__ CPU_ARCH_ARMv7s
++#else
+ #define __ARM_SUB_ARCH__ CPU_ARCH_ARMv7k
++#endif
+ #define __ARM_VMSA__    7
+ #define __ARM_VFP__     3
+ #if defined(__XNU_UP__)

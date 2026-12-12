@@ -1,0 +1,13 @@
+diff --git a/bsd/net/if_var.h b/bsd/net/if_var.h
+index 379b792..d41c5a2 100644
+--- a/bsd/net/if_var.h
++++ b/bsd/net/if_var.h
+@@ -670,7 +670,7 @@ struct if_data_internal {
+ 	u_int32_t	ifi_metric;	/* routing metric (external only) */
+ 	u_int32_t	ifi_baudrate;	/* linespeed */
+ 	/* volatile statistics */
+-	u_int64_t	ifi_ipackets;	/* packets received on interface */
++	u_int64_t	ifi_ipackets __attribute__((aligned(8)));	/* packets received on interface */
+ 	u_int64_t	ifi_ierrors;	/* input errors on interface */
+ 	u_int64_t	ifi_opackets;	/* packets sent on interface */
+ 	u_int64_t	ifi_oerrors;	/* output errors on interface */

@@ -1,0 +1,121 @@
+﻿Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1540 kB]
+Get:7 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+Get:8 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:9 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+Get:10 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+Get:11 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.8 kB]
+Get:12 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+Get:13 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+Get:14 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Get:15 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [181 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [389 kB]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2069 kB]
+Get:22 http://archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [470 kB]
+Get:23 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+Get:24 http://archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+Get:25 http://archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:26 http://archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5744 B]
+Get:27 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Get:28 http://archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:29 http://archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+Fetched 13.1 MB in 34s (389 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libnewlib-arm-none-eabi libnewlib-dev libstdc++-arm-none-eabi-dev
+  libstdc++-arm-none-eabi-newlib
+Suggested packages:
+  libnewlib-doc
+The following NEW packages will be installed:
+  binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi
+  libnewlib-dev libstdc++-arm-none-eabi-dev libstdc++-arm-none-eabi-newlib
+0 upgraded, 6 newly installed, 0 to remove and 190 not upgraded.
+Need to get 574 MB of archives.
+After this operation, 3106 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/universe amd64 binutils-arm-none-eabi amd64 2.42-1ubuntu1+23 [3137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble/universe amd64 gcc-arm-none-eabi amd64 15:13.2.rel1-2 [57.5 MB]
+Get:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 libstdc++-arm-none-eabi-dev all 15:13.2.rel1-2+26 [1320 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble/universe amd64 libnewlib-dev all 4.4.0.20231231-2 [140 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble/universe amd64 libnewlib-arm-none-eabi all 4.4.0.20231231-2 [49.2 MB]
+Get:6 http://archive.ubuntu.com/ubuntu noble/universe amd64 libstdc++-arm-none-eabi-newlib all 15:13.2.rel1-2+26 [463 MB]
+wsl.exe : debconf: unable to initialize frontend: Dialog
+At line:1 char:307
++ ... oding utf8; & wsl -d Ubuntu -u root -- apt-get install -y gcc-arm-non ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (debconf: unable...rontend: Dialog:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+debconf: (Dialog frontend requires a screen at least 13 lines tall and 31 columns wide.)
+debconf: falling back to frontend: Readline
+Fetched 574 MB in 12min 55s (741 kB/s)
+Selecting previously unselected package binutils-arm-none-eabi.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 47393 files and directories currently installed.)
+Preparing to unpack .../0-binutils-arm-none-eabi_2.42-1ubuntu1+23_amd64.deb ...
+Unpacking binutils-arm-none-eabi (2.42-1ubuntu1+23) ...
+Selecting previously unselected package gcc-arm-none-eabi.
+Preparing to unpack .../1-gcc-arm-none-eabi_15%3a13.2.rel1-2_amd64.deb ...
+Unpacking gcc-arm-none-eabi (15:13.2.rel1-2) ...
+Selecting previously unselected package libstdc++-arm-none-eabi-dev.
+Preparing to unpack .../2-libstdc++-arm-none-eabi-dev_15%3a13.2.rel1-2+26_all.deb ...
+Unpacking libstdc++-arm-none-eabi-dev (15:13.2.rel1-2+26) ...
+Selecting previously unselected package libnewlib-dev.
+Preparing to unpack .../3-libnewlib-dev_4.4.0.20231231-2_all.deb ...
+Unpacking libnewlib-dev (4.4.0.20231231-2) ...
+Selecting previously unselected package libnewlib-arm-none-eabi.
+Preparing to unpack .../4-libnewlib-arm-none-eabi_4.4.0.20231231-2_all.deb ...
+Unpacking libnewlib-arm-none-eabi (4.4.0.20231231-2) ...
+Selecting previously unselected package libstdc++-arm-none-eabi-newlib.
+Preparing to unpack .../5-libstdc++-arm-none-eabi-newlib_15%3a13.2.rel1-2+26_all.deb ...
+Unpacking libstdc++-arm-none-eabi-newlib (15:13.2.rel1-2+26) ...
+Setting up binutils-arm-none-eabi (2.42-1ubuntu1+23) ...
+Setting up gcc-arm-none-eabi (15:13.2.rel1-2) ...
+Setting up libnewlib-dev (4.4.0.20231231-2) ...
+Setting up libnewlib-arm-none-eabi (4.4.0.20231231-2) ...
+Setting up libstdc++-arm-none-eabi-dev (15:13.2.rel1-2+26) ...
+Setting up libstdc++-arm-none-eabi-newlib (15:13.2.rel1-2+26) ...
+Processing triggers for ccache (4.9.1-1) ...
+Updating symlinks in /usr/lib/ccache ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.9) ...
+arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+GNU objdump (2.42-1ubuntu1+23) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.

@@ -1,0 +1,8 @@
+﻿=== TIMESTAMP: 2026-12-06T09:51:13.3564906+05:30 ===
+--- BEFORE REBOOT ---
+List of devices attached
+<DEVICE_SERIAL>       device product:j2ltedd model:SM_J200G device:j2lte transport_id:8
+
+
+--- CMD: adb reboot recovery ---
+

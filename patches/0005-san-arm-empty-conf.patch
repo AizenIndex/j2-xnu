@@ -1,0 +1,18 @@
+diff --git a/san/conf/Makefile.arm b/san/conf/Makefile.arm
+new file mode 100644
+--- /dev/null
++++ b/san/conf/Makefile.arm
+@@ -0,0 +1,7 @@
++######################################################################
++#BEGIN	Machine dependent Makefile fragment for arm
++######################################################################
++
++######################################################################
++#END	Machine dependent Makefile fragment for arm
++######################################################################
+diff --git a/san/conf/files.arm b/san/conf/files.arm
+new file mode 100644
+--- /dev/null
++++ b/san/conf/files.arm
+@@ -0,0 +1,1 @@
++# options (no KASAN for ARMv7)

@@ -1,0 +1,55 @@
+diff --git a/osfmk/console/video_console.c b/osfmk/console/video_console.c
+index 52d956d..7003af5 100644
+--- a/osfmk/console/video_console.c
++++ b/osfmk/console/video_console.c
+@@ -126,6 +126,12 @@ extern int       disableConsoleOutput;
+ static boolean_t gc_enabled     = FALSE;
+ static boolean_t gc_initialized = FALSE;
+ static boolean_t vm_initialized = FALSE;
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++#define M3B_EARLY_BUF_SZ 8192u
++static char     m3b_early_buf[M3B_EARLY_BUF_SZ];
++static uint32_t m3b_early_head = 0;
++static uint32_t m3b_early_len  = 0;
++#endif
+ 
+ static struct {
+ 	void (*initialize)(struct vc_info * info);
+@@ -1304,6 +1310,17 @@ vcputc(__unused int l, __unused int u, int c)
+ 		VCPUTC_LOCK_LOCK();
+ 		if ( gc_enabled )
+ 		{
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++			if ( !vm_initialized )
++			{
++				uint32_t pos = (m3b_early_head + m3b_early_len) % M3B_EARLY_BUF_SZ;
++				m3b_early_buf[pos] = (char)c;
++				if ( m3b_early_len < M3B_EARLY_BUF_SZ )
++					m3b_early_len++;
++				else
++					m3b_early_head = (m3b_early_head + 1) % M3B_EARLY_BUF_SZ;
++			}
++#endif
+ 			gc_hide_cursor(gc_x, gc_y);
+ 			gc_putchar(c);
+ 			gc_show_cursor(gc_x, gc_y);
+@@ -3068,6 +3085,19 @@ vcattach(void)
+ 
+ 		initialize_screen(NULL, kPEAcquireScreen);
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++		if ( m3b_early_len > 0 )
++		{
++			uint32_t idx;
++			for ( idx = 0 ; idx < m3b_early_len ; idx++ )
++			{
++				char ch = m3b_early_buf[(m3b_early_head + idx) % M3B_EARLY_BUF_SZ];
++				if (ch != '\0')
++					vcputc(0, 0, (unsigned char)ch);
++			}
++		}
++		else
++#endif
+ 		for ( index = 0 ; index < msgbufp->msg_bufx ; index++ )
+ 		{
+ 			if (msgbufp->msg_bufc[index] == '\0') {

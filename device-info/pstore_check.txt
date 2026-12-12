@@ -1,0 +1,50 @@
+﻿/proc/last_kmsg: No such file or directory
+
+/sys/fs/pstore: No such file or directory
+
+lrwxrwxrwx root     root              2015-02-07 07:07 BOOT -> /dev/block/mmcblk0p10
+
+lrwxrwxrwx root     root              2015-02-07 07:07 BOTA0 -> /dev/block/mmcblk0p1
+
+lrwxrwxrwx root     root              2015-02-07 07:07 BOTA1 -> /dev/block/mmcblk0p2
+
+lrwxrwxrwx root     root              2015-02-07 07:07 CACHE -> /dev/block/mmcblk0p21
+
+lrwxrwxrwx root     root              2015-02-07 07:07 CARRIER -> /dev/block/mmcblk0p8
+
+lrwxrwxrwx root     root              2015-02-07 07:07 CDMA-RADIO -> /dev/block/mmcblk0p13
+
+lrwxrwxrwx root     root              2015-02-07 07:07 CPEFS -> /dev/block/mmcblk0p4
+
+lrwxrwxrwx root     root              2015-02-07 07:07 EFS -> /dev/block/mmcblk0p3
+
+lrwxrwxrwx root     root              2015-02-07 07:07 HIDDEN -> /dev/block/mmcblk0p22
+
+lrwxrwxrwx root     root              2015-02-07 07:07 OTA -> /dev/block/mmcblk0p12
+
+lrwxrwxrwx root     root              2015-02-07 07:07 PARAM -> /dev/block/mmcblk0p9
+
+lrwxrwxrwx root     root              2015-02-07 07:07 PERSDATA -> /dev/block/mmcblk0p18
+
+lrwxrwxrwx root     root              2015-02-07 07:07 PERSISTENT -> /dev/block/mmcblk0p17
+
+lrwxrwxrwx root     root              2015-02-07 07:07 RADIO -> /dev/block/mmcblk0p14
+
+lrwxrwxrwx root     root              2015-02-07 07:07 RECOVERY -> /dev/block/mmcblk0p11
+
+lrwxrwxrwx root     root              2015-02-07 07:07 RESERVED2 -> /dev/block/mmcblk0p19
+
+lrwxrwxrwx root     root              2015-02-07 07:07 SYSTEM -> /dev/block/mmcblk0p20
+
+lrwxrwxrwx root     root              2015-02-07 07:07 TDATA -> /dev/block/mmcblk0p16
+
+lrwxrwxrwx root     root              2015-02-07 07:07 TOMBSTONES -> /dev/block/mmcblk0p15
+
+lrwxrwxrwx root     root              2015-02-07 07:07 USERDATA -> /dev/block/mmcblk0p23
+
+lrwxrwxrwx root     root              2015-02-07 07:07 m9kefs1 -> /dev/block/mmcblk0p5
+
+lrwxrwxrwx root     root              2015-02-07 07:07 m9kefs2 -> /dev/block/mmcblk0p6
+
+lrwxrwxrwx root     root              2015-02-07 07:07 m9kefs3 -> /dev/block/mmcblk0p7
+

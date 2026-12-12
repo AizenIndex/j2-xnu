@@ -1,0 +1,13 @@
+diff --git a/osfmk/arm/cpu.c b/osfmk/arm/cpu.c
+index 46cfcdd..3e7a968 100644
+--- a/osfmk/arm/cpu.c
++++ b/osfmk/arm/cpu.c
+@@ -559,7 +559,7 @@ cpu_machine_idle_init(boolean_t from_boot)
+ 		if (wfi == 2)
+ 			wfi_fast = 0;
+ 
+-		LowExceptionVectorsAddr = (void *)ml_io_map(ml_vtophys((vm_offset_t)gPhysBase), PAGE_SIZE);
++		LowExceptionVectorsAddr = (void *)ml_io_map((vm_offset_t)gPhysBase, PAGE_SIZE);
+ 
+ 		/* Copy Exception Vectors low, but don't touch the sleep token */
+ 		bcopy((void *)&ExceptionLowVectorsBase, (void *)LowExceptionVectorsAddr, 0x90);

@@ -1,0 +1,120 @@
+﻿Physical size: 540x960
+
+Physical density: 240
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 bits_per_pixel
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 blank
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 console
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 cursor
+
+-r--r--r-- root     root         4096 2015-02-07 07:07 dev
+
+lrwxrwxrwx root     root              2015-02-07 08:55 device -> ../../../14830000.decon_fb
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 mode
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 modes
+
+-r--r--r-- root     root         4096 2015-02-07 07:07 name
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 pan
+
+drwxr-xr-x root     root              2015-02-07 08:55 power
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 rotate
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 state
+
+-r--r--r-- root     root         4096 2015-02-07 07:07 stride
+
+lrwxrwxrwx root     root              2015-02-07 08:55 subsystem -> ../../../../class/graphics
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 uevent
+
+-rw-r--r-- root     root         4096 2015-02-07 07:07 virtual_size
+
+====/sys/class/graphics/fb0/bits_per_pixel====
+
+32
+
+
+
+====/sys/class/graphics/fb0/blank====
+
+
+
+====/sys/class/graphics/fb0/console====
+
+
+
+====/sys/class/graphics/fb0/cursor====
+
+
+
+====/sys/class/graphics/fb0/dev====
+
+29:0
+
+
+
+====/sys/class/graphics/fb0/mode====
+
+
+
+====/sys/class/graphics/fb0/modes====
+
+U:540x960p-59
+
+U:540x960p-49
+
+
+
+====/sys/class/graphics/fb0/name====
+
+
+
+
+
+====/sys/class/graphics/fb0/pan====
+
+0,0
+
+
+
+====/sys/class/graphics/fb0/rotate====
+
+0
+
+
+
+====/sys/class/graphics/fb0/state====
+
+0
+
+
+
+====/sys/class/graphics/fb0/stride====
+
+2176
+
+
+
+====/sys/class/graphics/fb0/uevent====
+
+MAJOR=29
+
+MINOR=0
+
+DEVNAME=fb0
+
+
+
+====/sys/class/graphics/fb0/virtual_size====
+
+540,960
+
+
+

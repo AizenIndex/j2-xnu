@@ -1,0 +1,14 @@
+diff --git a/pexpert/arm/pe_serial.c b/pexpert/arm/pe_serial.c
+index 6b90001..9a236aa 100644
+--- a/pexpert/arm/pe_serial.c
++++ b/pexpert/arm/pe_serial.c
+@@ -813,7 +813,8 @@ void
+ uart_putc(char c)
+ {
+ 	if (uart_initted) {
+-		while (!gPESF->tr0());	/* Wait until THR is empty. */
++		unsigned int timeout = 100000u;
++		while (!gPESF->tr0() && --timeout > 0u);	/* Wait until THR is empty (bounded). */
+ 		gPESF->td0(c);
+ 	}
+ }

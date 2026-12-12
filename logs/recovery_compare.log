@@ -1,0 +1,6 @@
+recovery_current hdr: b'ANDROID!' ksize: 5286496 rsize: 5371519 dt_size: 268435712 pagesize: 2048
+ramdisk magic: 1f8b08000000
+decompressed len: 13160960
+twrp hits: [b'ro.product.brand=Samsung', b'ro.product.board=j2lte', b'ro.product.cpu.abi and ro.product.cpu.abi2 are obsolete,', b'ro.product.cpu.abilist instead.', b'ro.product.cpu.abi=armeabi-v7a', b'ro.product.cpu.abi2=armeabi', b'ro.product.cpu.abilist=armeabi-v7a,armeabi', b'ro.product.cpu.abilist32=armeabi-v7a,armeabi', b'ro.product.cpu.abilist64=', b'ro.product.manufacturer=unknown', b'ro.product.locale.language=en', b'ro.product.locale.region=US', b'ro.product.device', b'ro.product.model=j2lte', b'ro.product.name=omni_j2lte', b'ro.product.device=j2lte', b'ro.build.fingerprint=Samsung/omni_j2lte/j2lte:5.1.1/LYZ28N/32:eng/test-keys', b'ro.omni.device=j2lte', b'ro.build.fingerprint is either set in /system/build.prop, or is', b'ro.product.name']
+<LOCAL_DRIVE>/SM-J200G/SMj200G\CUSTOM ROMS\RECOVERY\twrp-3.6.0_9-0-j2lte.img.tar recovery.img 11104256 prefix match with recovery_current? False sha256: a2c6985d2f74e94babf5c3fec26e01f18c52b6a9082e9c17cb6750037358cc1b
+<LOCAL_DRIVE>/SM-J200G/SMj200G\CUSTOM ROMS\RECOVERY\twrp-3.6.2_9-0-j2lte.img.tar recovery.img 11104256 prefix match with recovery_current? True sha256: e63a835c66549e1a0e51ee097e17a2e57e19c71b26e088753482adbfdd710bc6

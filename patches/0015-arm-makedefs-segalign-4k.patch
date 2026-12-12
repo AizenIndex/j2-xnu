@@ -1,0 +1,11 @@
+--- a/makedefs/MakeInc.def
++++ b/makedefs/MakeInc.def
+@@ -421,7 +421,7 @@
+ LDFLAGS_KERNEL_KASANX86_64H = $(LDFLAGS_KERNEL_RELEASEX86_64H)
+ LDFLAGS_KERNEL_PROFILEX86_64H = $(LDFLAGS_KERNEL_RELEASEX86_64H)
+ 
+-LDFLAGS_KERNEL_ARM = -Wl,-segalign,0x4000 -Wl,-segaddr,__VECTORS,0xffff0000 -Wl,-segaddr,__TEXT,0x80001000
++LDFLAGS_KERNEL_ARM = -Wl,-segalign,0x1000 -Wl,-segaddr,__VECTORS,0xffff0000 -Wl,-segaddr,__TEXT,0x80001000
+ 
+ 
+ LDFLAGS_KERNEL	= $(LDFLAGS_KERNEL_GEN) \

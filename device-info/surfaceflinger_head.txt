@@ -1,0 +1,80 @@
+﻿Build configuration: [sf] [libui] [libgui]
+
+Sync configuration: [using: EGL_ANDROID_native_fence_sync EGL_KHR_wait_sync]
+
+DispSync configuration: app phase 0 ns, sf phase 0 ns, present offset 0 ns (refresh 16666666 ns)
+
+Visible layers (count = 8)
+
++ LayerDim 0xb6365000 (DimLayer(DimLayer)) id=3
+
+  Region translucentRegion (this=0xb63659d0, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region transparentRegion (this=0xb63659a8, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region visibleRegion (this=0xb6365008, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region coveredOpaqueRegion (this=0xb6365044, count=1)
+
+    [  0,   0,   0,   0]
+
+      layerStack=   0, z=        0, pos=(0,0), size=(  16,  16), crop=(   0,   0,  -1,  -1), isOpaque=0, invalidate=0, alpha=0xff, flags=0x00000001, tr=[1.00, 0.00][0.00, 1.00]
+
+      client=0xb483b140
+
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+
+            mTexName=4 mCurrentTexture=-1
+
+            mCurrentCrop=[0,0,0,0] mCurrentTransform=0
+
+            mAbandoned=0
+
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[1x1], default-format=1, transform-hint=00, FIFO(0)={}
+
++ LayerDim 0xb6320000 (DimLayer(AnimationBackgroundSurface)) id=4
+
+  Region translucentRegion (this=0xb63209d0, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region transparentRegion (this=0xb63209a8, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region visibleRegion (this=0xb6320008, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region coveredOpaqueRegion (this=0xb6320044, count=1)
+
+    [  0,   0,   0,   0]
+
+      layerStack=   0, z=        0, pos=(0,0), size=(  16,  16), crop=(   0,   0,  -1,  -1), isOpaque=0, invalidate=0, alpha=0xff, flags=0x00000001, tr=[1.00, 0.00][0.00, 1.00]
+
+      client=0xb483b140
+
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+
+            mTexName=5 mCurrentTexture=-1
+
+            mCurrentCrop=[0,0,0,0] mCurrentTransform=0
+
+            mAbandoned=0
+
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[1x1], default-format=1, transform-hint=00, FIFO(0)={}
+
++ Layer 0xb30db000 (com.android.systemui.ImageWallpaper) id=5
+
+  Region translucentRegion (this=0xb30db9d0, count=1)
+
+    [  0,   0,   0,   0]
+
+  Region transparentRegion (this=0xb30db9a8, count=1)
+

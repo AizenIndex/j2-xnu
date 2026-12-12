@@ -1,0 +1,12 @@
+--- a/makedefs/MakeInc.def
++++ b/makedefs/MakeInc.def
+@@ -222,7 +222,7 @@
+ 
+ CFLAGS_X86_64H = $(CFLAGS_X86_64)
+ 
+-CFLAGS_ARM = -Darm -D__arm__ -DARM -D__ARM__ -DPAGE_SIZE_FIXED -DCONFIG_EMBEDDED=1 -fno-strict-aliasing -mkernel -mfpu=vfpv4 -mfloat-abi=softfp -mno-implicit-float -Wno-reserved-identifier -Wno-deprecated-non-prototype
++CFLAGS_ARM = -Darm -D__arm__ -DARM -D__ARM__ -DPAGE_SIZE_FIXED -DCONFIG_EMBEDDED=1 -fno-strict-aliasing -mkernel -mfpu=neon-vfpv4 -mfloat-abi=softfp -mno-implicit-float -Wno-reserved-identifier -Wno-deprecated-non-prototype
+ 
+ 
+ CFLAGS_RELEASEX86_64 = -O2
+

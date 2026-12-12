@@ -1,0 +1,20 @@
+wsl.exe : start.S: Assembler messages:
+
+At line:1 char:732
+
++ ... llo.elf hello.bin'; & wsl -d Ubuntu -- bash -c $buildCmd 2>&1 | Tee-O ...
+
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (start.S: Assembler messages::String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+start.S:46: Error: undefined symbol _stack_top used as an immediate value
+
+start.S:49: Error: undefined symbol _bss_start used as an immediate value
+
+start.S:50: Error: undefined symbol _bss_end used as an immediate value
+

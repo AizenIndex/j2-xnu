@@ -1,0 +1,38 @@
+diff --git a/osfmk/kern/ipc_mig.c b/osfmk/kern/ipc_mig.c
+index 8114708..9721157 100644
+--- a/osfmk/kern/ipc_mig.c
++++ b/osfmk/kern/ipc_mig.c
+@@ -1026,6 +1026,18 @@ mig_object_no_senders(
+ 	return (TRUE);
+ }	
+ 
++void
++mach_msg_destroy_from_kernel(mach_msg_header_t *msg)
++{
++	if (msg == NULL) {
++		return;
++	}
++	if (MACH_MSGH_BITS_REMOTE(msg->msgh_bits) == MACH_MSG_TYPE_PORT_SEND &&
++	    IP_VALID((ipc_port_t)msg->msgh_remote_port)) {
++		ipc_port_release_send((ipc_port_t)msg->msgh_remote_port);
++	}
++}
++
+ /*
+  * Kernel implementation of the notification chain for MIG object
+  * is kept separate from the actual objects, since there are expected
+diff --git a/osfmk/kern/ipc_mig.h b/osfmk/kern/ipc_mig.h
+index 92fe442..d97988f 100644
+--- a/osfmk/kern/ipc_mig.h
++++ b/osfmk/kern/ipc_mig.h
+@@ -169,6 +169,10 @@ extern mach_msg_return_t mach_msg_send_from_kernel_with_options(
+ 	mach_msg_option_t	option,
+ 	mach_msg_timeout_t	timeout_val);
+ 
++#ifdef XNU_KERNEL_PRIVATE
++extern void mach_msg_destroy_from_kernel(mach_msg_header_t *msg);
++#endif /* XNU_KERNEL_PRIVATE */
++
+ __END_DECLS
+ 
+ #ifdef	MACH_KERNEL_PRIVATE

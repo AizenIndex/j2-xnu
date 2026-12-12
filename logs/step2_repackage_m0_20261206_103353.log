@@ -1,0 +1,15 @@
+﻿[+] Repacked boot image -> j2-xnu\src\milestone0\boot-hello.img (114688 bytes)
+hello.bin size: 19504 sha256: b8dae0c1782140376f5c48e38762cee7b2bc295dff0c1df913ee6aaeb7b60362
+=== boot-hello.img HEADER & MEMORY MAP ===
+size=114688 bytes (max 13631488), sha256=4efd6013b7ae04a56336cc654bb8178a55d4afbcfaaf10baf3663c253924abb2
+magic=b'ANDROID!', k_size=19504 (pages=20480), k_addr=0x10008000, r_size=90 (pages=2048), r_addr=0x11000000
+s_size=0, s_addr=0x0, tags_addr=0x10000100, page_size=2048, dt_size=90112 (pages=90112), os_ver=0x0
+board=b'SYSMAGIC000K', cmdline=b'', hdr_id_sha1=df54e47368c294f41d8b3b3b571e667c1d5e4866
+zImage magic at 0x824: 0x16f2818, end_marker at 0x82c: 0x4c30
+RAM Header : 0x20007800..0x20008000
+RAM Kernel : 0x20008000..0x2000d000
+RAM Ramdisk: 0x2000d000..0x2000d800
+RAM DTBH   : 0x2000d800..0x20023800
+=== boot-hello.tar.md5 VERIFICATION ===
+size=122929 bytes, sha256=d01caf3bbabb1bee67c2babee043d479827512909a15a97335c7ac84e75ecc74
+trailer=b'e0861c931bfc192a2e1571666ebd555f  boot-hello.tar\n', member=boot.img (114688 bytes)

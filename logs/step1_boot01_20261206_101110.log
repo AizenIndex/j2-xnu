@@ -1,0 +1,44 @@
+=== ADB & MOUNTS & FORCE_RO ===
+List of devices attached
+
+<DEVICE_SERIAL>       recovery product:omni_j2lte model:j2lte device:j2lte transport_id:1
+
+
+
+
+rootfs on / type rootfs (rw)
+
+
+tmpfs on /dev type tmpfs (rw,seclabel,nosuid,relatime,mode=755)
+
+
+devpts on /dev/pts type devpts (rw,seclabel,relatime,mode=600)
+
+
+proc on /proc type proc (rw,relatime)
+
+
+sysfs on /sys type sysfs (rw,seclabel,relatime)
+
+
+selinuxfs on /sys/fs/selinux type selinuxfs (rw,relatime)
+
+
+tmpfs on /tmp type tmpfs (rw,seclabel,relatime)
+
+
+/dev/block/mmcblk0p21 on /cache type ext4 (rw,seclabel,relatime,data=ordered)
+
+
+/dev/block/mmcblk0p23 on /data type ext4 (rw,seclabel,relatime,data=ordered)
+
+
+/dev/block/mmcblk0p23 on /sdcard type ext4 (rw,seclabel,relatime,data=ordered)
+
+
+11
+mmcblk0boot0: size=4194304 (exp=4194304) phone_sha256=3d66c86a7d38462a1ed2776580a5d6bcf242264b1961aa0cc2c87ac20ad6e569 pc_sha256=3d66c86a7d38462a1ed2776580a5d6bcf242264b1961aa0cc2c87ac20ad6e569 [MATCH]
+mmcblk0boot1: size=4194304 (exp=4194304) phone_sha256=bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8 pc_sha256=bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8 [MATCH]
+sboot.bin size=1411344 sha256=83fdcc65d70002921bbe65f0de051cf9efa05ad24ab56190fe1ed754d9172b96
+b0 non-zero tail len=2096188, b1 non-zero tail len=0
+off_4k=0, off_full=0

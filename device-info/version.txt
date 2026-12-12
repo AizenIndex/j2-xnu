@@ -1,0 +1,2 @@
+﻿Linux version 3.10.9-15041099 (dpi@21HH1G21) (gcc version 4.8 (GCC) ) #1 SMP PREEMPT Wed Dec 19 21:15:05 KST 2018
+

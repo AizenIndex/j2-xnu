@@ -1,0 +1,4 @@
+#ifndef SHIM_APPLEAPIOPTS_H
+#define SHIM_APPLEAPIOPTS_H
+#define __APPLE_API_PRIVATE
+#endif

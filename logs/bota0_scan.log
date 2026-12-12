@@ -1,0 +1,9 @@
+﻿Live BOOT.img prefix == Stock boot.img? True
+BOTA0 size: 4194304 non-zero len: 0
+PATTERN b'S-BOOT[^\\x00\\n]{0,80}': 0 hits -> []
+PATTERN b'ANDROID!': 0 hits -> []
+PATTERN b's3cfb\\.bootloaderfb[^\\x00\\n]{0,40}': 0 hits -> []
+PATTERN b'DTBH': 0 hits -> []
+PATTERN b'Jump to kernel[^\\x00\\n]{0,80}': 0 hits -> []
+PATTERN b'kernel[^\\x00\\n]{0,60}': 0 hits -> []
+PATTERN b'decon[^\\x00\\n]{0,60}': 0 hits -> []

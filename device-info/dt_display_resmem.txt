@@ -1,0 +1,122 @@
+﻿-r--r--r-- root     root            4 2015-02-07 08:56 #address-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #size-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 alignment
+
+-r--r--r-- root     root           23 2015-02-07 08:56 compatible
+
+-r--r--r-- root     root            4 2015-02-07 08:56 id
+
+-r--r--r-- root     root            8 2015-02-07 08:56 name
+
+-r--r--r-- root     root            4 2015-02-07 08:56 size
+
+-r--r--r-- root     root           16 2015-02-07 08:56 name
+
+-r--r--r-- root     root            0 2015-02-07 08:56 ranges
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #address-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #pb-id-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #size-cells
+
+-r--r--r-- root     root           24 2015-02-07 08:56 bootloader_fb
+
+dr-xr-xr-x root     root              2015-02-07 08:56 cam-stat
+
+-r--r--r-- root     root          235 2015-02-07 08:56 clock-names
+
+-r--r--r-- root     root          104 2015-02-07 08:56 clocks
+
+-r--r--r-- root     root           29 2015-02-07 08:56 compatible
+
+-r--r--r-- root     root            4 2015-02-07 08:56 default_win
+
+-r--r--r-- root     root            4 2015-02-07 08:56 dsi_mode
+
+-r--r--r-- root     root           36 2015-02-07 08:56 interrupts
+
+-r--r--r-- root     root            4 2015-02-07 08:56 ip_ver
+
+-r--r--r-- root     root            4 2015-02-07 08:56 linux,phandle
+
+-r--r--r-- root     root            4 2015-02-07 08:56 max_win
+
+-r--r--r-- root     root            4 2015-02-07 08:56 n_sink_pad
+
+-r--r--r-- root     root            4 2015-02-07 08:56 n_src_pad
+
+-r--r--r-- root     root            9 2015-02-07 08:56 name
+
+-r--r--r-- root     root            4 2015-02-07 08:56 phandle
+
+-r--r--r-- root     root            4 2015-02-07 08:56 psr_mode
+
+-r--r--r-- root     root            0 2015-02-07 08:56 ranges
+
+-r--r--r-- root     root            8 2015-02-07 08:56 reg
+
+-r--r--r-- root     root            4 2015-02-07 08:56 samsung,power-domain
+
+-r--r--r-- root     root            5 2015-02-07 08:56 status
+
+-r--r--r-- root     root            4 2015-02-07 08:56 trig_mode
+
+-r--r--r-- root     root           32 2015-02-07 08:56 delay
+
+-r--r--r-- root     root           36 2015-02-07 08:56 gpios
+
+-r--r--r-- root     root           17 2015-02-07 08:56 name
+
+-r--r--r-- root     root           81 2015-02-07 08:56 type
+
+-r--r--r-- root     root           16 2015-02-07 08:56 delay
+
+-r--r--r-- root     root           24 2015-02-07 08:56 gpios
+
+-r--r--r-- root     root           29 2015-02-07 08:56 name
+
+-r--r--r-- root     root           44 2015-02-07 08:56 type
+
+-r--r--r-- root     root            8 2015-02-07 08:56 delay
+
+-r--r--r-- root     root           12 2015-02-07 08:56 gpios
+
+-r--r--r-- root     root           28 2015-02-07 08:56 name
+
+-r--r--r-- root     root           23 2015-02-07 08:56 type
+
+-r--r--r-- root     root            4 2015-02-07 08:56 linux,phandle
+
+-r--r--r-- root     root           17 2015-02-07 08:56 name
+
+-r--r--r-- root     root            4 2015-02-07 08:56 phandle
+
+-r--r--r-- root     root           12 2015-02-07 08:56 gpios
+
+-r--r--r-- root     root            4 2015-02-07 08:56 linux,phandle
+
+-r--r--r-- root     root           12 2015-02-07 08:56 name
+
+-r--r--r-- root     root            8 2015-02-07 08:56 panel_name
+
+-r--r--r-- root     root            4 2015-02-07 08:56 phandle
+
+-r--r--r-- root     root            8 2015-02-07 08:56 resolution
+
+-r--r--r-- root     root            4 2015-02-07 08:56 rev
+
+-r--r--r-- root     root            8 2015-02-07 08:56 size
+
+-r--r--r-- root     root            4 2015-02-07 08:56 timing,dsi-escape-clk
+
+-r--r--r-- root     root            4 2015-02-07 08:56 timing,dsi-hs-clk
+
+-r--r--r-- root     root           12 2015-02-07 08:56 timing,h-porch
+
+-r--r--r-- root     root            4 2015-02-07 08:56 timing,refresh
+
+-r--r--r-- root     root           12 2015-02-07 08:56 timing,v-porch
+

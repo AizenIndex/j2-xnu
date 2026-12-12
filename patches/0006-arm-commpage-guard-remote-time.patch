@@ -1,0 +1,15 @@
+diff --git a/osfmk/arm/commpage/commpage.c b/osfmk/arm/commpage/commpage.c
+index 27cfadb..6c2f5ba 100644
+--- a/osfmk/arm/commpage/commpage.c
++++ b/osfmk/arm/commpage/commpage.c
+@@ -50,8 +50,10 @@
+ #include <arm/rtclock.h>
+ #include <libkern/OSAtomic.h>
+ #include <stdatomic.h>
++#ifdef __arm64__
+ #include <kern/remote_time.h>
+ #include <machine/machine_remote_time.h>
++#endif
+ 
+ #include <sys/kdebug.h>
+ 

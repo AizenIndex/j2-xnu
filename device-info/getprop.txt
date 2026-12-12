@@ -1,0 +1,774 @@
+﻿[audioflinger.bootsnd]: [0]
+
+[boot.sfbootcomplete]: [0]
+
+[dalvik.vm.dex2oat-Xms]: [64m]
+
+[dalvik.vm.dex2oat-Xmx]: [512m]
+
+[dalvik.vm.dex2oat-filter]: [speed]
+
+[dalvik.vm.dexopt-flags]: [m=y]
+
+[dalvik.vm.heapgrowthlimit]: [96m]
+
+[dalvik.vm.heapmaxfree]: [8m]
+
+[dalvik.vm.heapminfree]: [2m]
+
+[dalvik.vm.heapsize]: [256m]
+
+[dalvik.vm.heapstartsize]: [8m]
+
+[dalvik.vm.heaptargetutilization]: [0.75]
+
+[dalvik.vm.image-dex2oat-Xms]: [64m]
+
+[dalvik.vm.image-dex2oat-Xmx]: [64m]
+
+[dalvik.vm.image-dex2oat-filter]: [speed]
+
+[dalvik.vm.isa.arm.features]: [div]
+
+[dalvik.vm.stack-trace-file]: [/data/anr/traces.txt]
+
+[debug.force_rtl]: [0]
+
+[debug.hwui.render_dirty_regions]: [false]
+
+[debug.sf.layerdump]: [0]
+
+[dev.MDPLimitCondition]: [0]
+
+[dev.bootcomplete]: [1]
+
+[dev.kies.sommode]: [TRUE]
+
+[dev.kiessupport]: [TRUE]
+
+[dev.knoxapp.running]: [false]
+
+[dev.ssrm.app.type]: [false]
+
+[dev.ssrm.appsync3p]: [true]
+
+[dev.ssrm.emergencymode]: [false]
+
+[dev.ssrm.init]: [1]
+
+[dev.ssrm.live_thumbnail]: [0]
+
+[dev.ssrm.lpc_ver]: [1.0.0]
+
+[dev.ssrm.mode]: []
+
+[dev.ssrm.pst]: [590]
+
+[gsm.current.phone-type]: [1,1]
+
+[gsm.network.type]: [Unknown,Unknown]
+
+[gsm.operator.alpha]: [,]
+
+[gsm.operator.iso-country]: [,]
+
+[gsm.operator.isroaming]: [false,false]
+
+[gsm.operator.numeric]: [,]
+
+[gsm.sim.operator.alpha]: [,]
+
+[gsm.sim.operator.iso-country]: [,]
+
+[gsm.sim.operator.numeric]: [,]
+
+[gsm.sim.state]: [ABSENT,ABSENT]
+
+[gsm.version.baseband1]: [J200GDDU2ARK1]
+
+[gsm.version.baseband]: [J200GDDU2ARK1]
+
+[gsm.version.ril-impl]: [Samsung RIL v3.0]
+
+[init.svc.BCS-daemon]: [running]
+
+[init.svc.DIAG-daemon]: [running]
+
+[init.svc.DR-daemon]: [running]
+
+[init.svc.SMD-daemon]: [running]
+
+[init.svc.adbd]: [running]
+
+[init.svc.argos-daemon]: [running]
+
+[init.svc.at_distributor]: [running]
+
+[init.svc.auditd]: [running]
+
+[init.svc.bootanim]: [stopped]
+
+[init.svc.bootchecker]: [stopped]
+
+[init.svc.ccm]: [running]
+
+[init.svc.cpboot-daemon]: [running]
+
+[init.svc.cs_service]: [running]
+
+[init.svc.debuggerd]: [running]
+
+[init.svc.drm]: [running]
+
+[init.svc.drsd]: [running]
+
+[init.svc.edmaudit]: [running]
+
+[init.svc.epmlogd]: [stopped]
+
+[init.svc.extSdUFS]: [running]
+
+[init.svc.flash_recovery]: [stopped]
+
+[init.svc.gpsd]: [running]
+
+[init.svc.healthd]: [running]
+
+[init.svc.icd]: [stopped]
+
+[init.svc.installd]: [running]
+
+[init.svc.ipsec-daemon]: [running]
+
+[init.svc.keystore]: [running]
+
+[init.svc.knox]: [stopped]
+
+[init.svc.lmkd]: [running]
+
+[init.svc.logd]: [running]
+
+[init.svc.macloader]: [stopped]
+
+[init.svc.media]: [running]
+
+[init.svc.mobex-daemon]: [running]
+
+[init.svc.mobicore]: [running]
+
+[init.svc.netd]: [running]
+
+[init.svc.otp]: [running]
+
+[init.svc.powersnd]: [stopped]
+
+[init.svc.prepare_param]: [stopped]
+
+[init.svc.ril-daemon1]: [running]
+
+[init.svc.ril-daemon]: [running]
+
+[init.svc.scs]: [stopped]
+
+[init.svc.sdcard]: [stopped]
+
+[init.svc.sdp_cryptod]: [running]
+
+[init.svc.sec-sh]: [stopped]
+
+[init.svc.secure_fs]: [stopped]
+
+[init.svc.secure_storage]: [running]
+
+[init.svc.servicemanager]: [running]
+
+[init.svc.surfaceflinger]: [running]
+
+[init.svc.swapon]: [stopped]
+
+[init.svc.ueventd]: [running]
+
+[init.svc.vold]: [running]
+
+[init.svc.watchdogd]: [running]
+
+[init.svc.wifi_ld]: [stopped]
+
+[init.svc.zygote]: [running]
+
+[installd.sdcard_manipulate_done]: [1]
+
+[keyguard.no_require_sim]: [true]
+
+[logd.auditd]: [false]
+
+[net.bt.name]: [Android]
+
+[net.change]: [net.qtaguid_enabled]
+
+[net.hostname]: [android-cd3164cb9169e81f]
+
+[net.knox.shareddevice.version]: [N/A]
+
+[net.knoxscep.version]: [2.0.1]
+
+[net.knoxsso.version]: [2.4.1]
+
+[net.knoxvpn.version]: [2.2.2]
+
+[net.qtaguid_enabled]: [1]
+
+[net.tcp.default_init_rwnd]: [60]
+
+[persist.audio.allsoundmute]: [0]
+
+[persist.audio.cpufreq]: [350000]
+
+[persist.audio.finemediavolume]: [1]
+
+[persist.audio.globaleffect]: [1]
+
+[persist.audio.headsetsysvolume]: [9]
+
+[persist.audio.hphonesysvolume]: [9]
+
+[persist.audio.mpseek]: [0]
+
+[persist.audio.mysound]: [1]
+
+[persist.audio.ringermode]: [2]
+
+[persist.audio.soundalivefxsec]: [1]
+
+[persist.audio.stereospeaker]: [0]
+
+[persist.audio.sysvolume]: [0]
+
+[persist.audio.uhqa]: [0]
+
+[persist.bluetooth_fw_ver]: [bcm43438A1_V0048.0199.hcd]
+
+[persist.hdmi.hdcp_enabled]: [1]
+
+[persist.ims.enable_gcf_mode]: []
+
+[persist.ims.ims_test_mode]: []
+
+[persist.logd.size]: []
+
+[persist.radio.add_power_save]: [1]
+
+[persist.radio.apm_sim_not_pwdn]: [1]
+
+[persist.radio.calldefault.simid]: [1]
+
+[persist.radio.dataprefer.slotId]: [1]
+
+[persist.radio.ims_block]: [true]
+
+[persist.radio.initphone-type]: [1]
+
+[persist.radio.multisim.config]: [dsds]
+
+[persist.radio.plmnname_1]: []
+
+[persist.radio.plmnname_2]: []
+
+[persist.radio.sib16_support]: [1]
+
+[persist.radio.user.change]: [2]
+
+[persist.ril.ims.eutranParam]: [0]
+
+[persist.ril.ims.pdnFailCause]: [0]
+
+[persist.ril.ims.preroaming]: [0]
+
+[persist.ril.ims.roaming.mode]: [1]
+
+[persist.ril.ims.utranParam]: [0]
+
+[persist.ril.xcap.pdnFailCause]: [0]
+
+[persist.security.ams.enforcing]: [1]
+
+[persist.security.tlc.ccm]: [0]
+
+[persist.security.tlc.otp]: [0]
+
+[persist.security.tlc.tui]: [1]
+
+[persist.service.bdroid.version]: [4.1]
+
+[persist.sys.ccm.date]: [Wed Dec 19 21:24:52 KST 2018]
+
+[persist.sys.clssprld1]: [795]
+
+[persist.sys.clssprld2]: [490]
+
+[persist.sys.country]: [US]
+
+[persist.sys.dalvik.vm.lib.2]: [libart.so]
+
+[persist.sys.drs.date]: [Wed Dec 19 21:24:52 KST 2018]
+
+[persist.sys.kap.date]: [Wed Dec 19 21:24:52 KST 2018]
+
+[persist.sys.kap.status]: [NONE]
+
+[persist.sys.language]: [en]
+
+[persist.sys.localevar]: []
+
+[persist.sys.profiler_ms]: [0]
+
+[persist.sys.sb.setting.enabled]: [false]
+
+[persist.sys.setupwizard]: [FINISH]
+
+[persist.sys.silent]: [0]
+
+[persist.sys.ssrm_unbox_cnt]: [0]
+
+[persist.sys.storage_preload]: [2]
+
+[persist.sys.timezone]: [Asia/Kolkata]
+
+[persist.sys.usb.config]: [mtp,adb]
+
+[ril.CompleteMsg]: [01]
+
+[ril.ICC_TYPE]: [0,0]
+
+[ril.RildInit]: [1,1]
+
+[ril.atd_status]: [1_1_0]
+
+[ril.cbd.boot_done]: [1]
+
+[ril.cbd.rfs_check_done]: [1]
+
+[ril.dds.command_slot]: [0]
+
+[ril.dds.progressing]: [0]
+
+[ril.ecclist00]: [112,911,999,000,08,110,118,119]
+
+[ril.ecclist10]: [112,911,999,000,08,110,118,119]
+
+[ril.hasisim]: [0]
+
+[ril.hw_ver2]: [MP 0.300]
+
+[ril.hw_ver]: [MP 0.300]
+
+[ril.model_id2]: [QB11197538]
+
+[ril.model_id]: [QB11197538]
+
+[ril.modem.board2]: [SHANNON308]
+
+[ril.modem.board]: [SHANNON308]
+
+[ril.product_code2]: [SM-J200GZDHINS]
+
+[ril.product_code]: [SM-J200GZDHINS]
+
+[ril.radiostate]: [0]
+
+[ril.rfcal_date2]: [20161013]
+
+[ril.rfcal_date]: [20161013]
+
+[ril.sales_code]: [INS]
+
+[ril.serialnumber]: [<RIL_SERIAL>]
+
+[ril.servicestate]: [3,3]
+
+[ril.subinfo]: [0:2147483643,1:2147483644]
+
+[ril.sw_ver2]: [J200GDDU2ARK1]
+
+[ril.sw_ver]: [J200GDDU2ARK1]
+
+[rild.libpath2]: [/system/lib/libsec-ril-dsds.so]
+
+[rild.libpath]: [/system/lib/libsec-ril.so]
+
+[ro.adb.qemud]: [1]
+
+[ro.adb.secure]: [1]
+
+[ro.allow.mock.location]: [0]
+
+[ro.arch]: [exynos3475]
+
+[ro.astcenc.astcsupport]: [1]
+
+[ro.baseband]: [unknown]
+
+[ro.board.platform]: [exynos3]
+
+[ro.boot.boot_salescode]: []
+
+[ro.boot.bootloader]: [J200GDCU2ARL1]
+
+[ro.boot.debug_level]: [0x4f4c]
+
+[ro.boot.emmc_checksum]: [3]
+
+[ro.boot.odin_download]: [1]
+
+[ro.boot.sec_atd.tty]: [/dev/ttySAC2]
+
+[ro.boot.security_mode]: [1526595584]
+
+[ro.boot.selinux]: [enforcing]
+
+[ro.boot.serialno]: [<DEVICE_SERIAL>]
+
+[ro.boot.warranty_bit]: [1]
+
+[ro.boot_recovery]: [unknown]
+
+[ro.bootloader]: [J200GDCU2ARL1]
+
+[ro.bootmode]: [unknown]
+
+[ro.bt.bdaddr_path]: [/efs/bluetooth/bt_addr]
+
+[ro.build.PDA]: [J200GDCU2ARL1]
+
+[ro.build.aapt.config.prefer]: [hdpi]
+
+[ro.build.changelist]: [15041099]
+
+[ro.build.characteristics]: [phone]
+
+[ro.build.date.utc]: [1545222292]
+
+[ro.build.date]: [Wed Dec 19 21:24:52 KST 2018]
+
+[ro.build.description]: [j2ltedd-user 5.1.1 LMY47X J200GDCU2ARL1 release-keys]
+
+[ro.build.display.id]: [LMY47X.J200GDCU2ARL1]
+
+[ro.build.fingerprint]: [samsung/j2ltedd/j2lte:5.1.1/LMY47X/J200GDCU2ARL1:user/release-keys]
+
+[ro.build.flavor]: [j2ltedd-user]
+
+[ro.build.hidden_ver]: [J200GDCU2ARL1]
+
+[ro.build.host]: [21HH1G21]
+
+[ro.build.id]: [LMY47X]
+
+[ro.build.official.release]: [true]
+
+[ro.build.product]: [j2lte]
+
+[ro.build.scafe.cream]: [white]
+
+[ro.build.scafe.shot]: [single]
+
+[ro.build.scafe.size]: [short]
+
+[ro.build.scafe]: [capuccino]
+
+[ro.build.selinux.enforce]: [1]
+
+[ro.build.selinux]: [1]
+
+[ro.build.tags]: [release-keys]
+
+[ro.build.type]: [user]
+
+[ro.build.user]: [dpi]
+
+[ro.build.version.all_codenames]: [REL]
+
+[ro.build.version.base_os]: []
+
+[ro.build.version.codename]: [REL]
+
+[ro.build.version.incremental]: [J200GDCU2ARL1]
+
+[ro.build.version.release]: [5.1.1]
+
+[ro.build.version.sdk]: [22]
+
+[ro.build.version.sdl]: [2202]
+
+[ro.build.version.security_index]: [Q]
+
+[ro.build.version.security_patch]: [2017-08-01]
+
+[ro.carrier]: [unknown]
+
+[ro.chipname]: [exynos3475]
+
+[ro.com.android.dateformat]: [MM-dd-yyyy]
+
+[ro.com.google.clientidbase]: [android-samsung]
+
+[ro.com.google.gmsversion]: [5.1_r5]
+
+[ro.config.alarm_alert]: [Morning_Flower.ogg]
+
+[ro.config.dha_cached_max]: [6]
+
+[ro.config.dha_cached_min]: [3]
+
+[ro.config.dha_empty_init]: [12]
+
+[ro.config.dha_empty_max]: [12]
+
+[ro.config.dha_empty_min]: [3]
+
+[ro.config.dha_lmk_scale]: [1.0]
+
+[ro.config.dha_th_rate]: [1.83]
+
+[ro.config.dmverity]: [true]
+
+[ro.config.kap]: [true]
+
+[ro.config.knox]: [v30]
+
+[ro.config.ldha_es_enable]: [true]
+
+[ro.config.low_ram]: [true]
+
+[ro.config.mdha_ssr_enable]: [true]
+
+[ro.config.media_sound]: [Media_preview_Touch_the_light.ogg]
+
+[ro.config.notification_sound]: [Skyline.ogg]
+
+[ro.config.notification_sound_2]: [S_Charming_Bell.ogg]
+
+[ro.config.pre_max_kill_enable]: [true]
+
+[ro.config.ringtone]: [Over_the_Horizon.ogg]
+
+[ro.config.ringtone_2]: [Basic_Bell.ogg]
+
+[ro.config.rm_preload_enabled]: [0]
+
+[ro.config.tima]: [1]
+
+[ro.config.timaversion]: [3.0]
+
+[ro.cp_debug_level]: [unknown]
+
+[ro.crypto.fuse_sdcard]: [true]
+
+[ro.crypto.state]: [unencrypted]
+
+[ro.dalvik.vm.native.bridge]: [0]
+
+[ro.debug_level]: [0x4f4c]
+
+[ro.debuggable]: [0]
+
+[ro.emmc_checksum]: [3]
+
+[ro.error.receiver.default]: [com.samsung.receiver.error]
+
+[ro.factorytest]: [0]
+
+[ro.frp.pst]: [/dev/block/persistent]
+
+[ro.hardware]: [universal3475]
+
+[ro.hmac_mismatch]: [unknown]
+
+[ro.hwui.drop_shadow_cache_size]: [2]
+
+[ro.hwui.fbo_cache_size]: [8]
+
+[ro.hwui.gradient_cache_size]: [0.5]
+
+[ro.hwui.layer_cache_size]: [16]
+
+[ro.hwui.path_cache_size]: [4]
+
+[ro.hwui.r_buffer_cache_size]: [2]
+
+[ro.hwui.shape_cache_size]: [1]
+
+[ro.hwui.text_large_cache_height]: [1024]
+
+[ro.hwui.text_large_cache_width]: [2048]
+
+[ro.hwui.text_small_cache_height]: [512]
+
+[ro.hwui.text_small_cache_width]: [1024]
+
+[ro.hwui.texture_cache_size]: [24]
+
+[ro.im.param.offset]: [unknown]
+
+[ro.kernel.qemu.gles]: [1]
+
+[ro.kernel.qemu]: [0]
+
+[ro.mct.compressiontype]: [ASTC]
+
+[ro.me.param.offset]: [unknown]
+
+[ro.multisim.simslotcount]: [2]
+
+[ro.nfc.port]: [I2C]
+
+[ro.opengles.version]: [196608]
+
+[ro.pr.param.offset]: [unknown]
+
+[ro.product.board]: [universal3475]
+
+[ro.product.brand]: [samsung]
+
+[ro.product.cpu.abi2]: [armeabi]
+
+[ro.product.cpu.abi]: [armeabi-v7a]
+
+[ro.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+
+[ro.product.cpu.abilist64]: []
+
+[ro.product.cpu.abilist]: [armeabi-v7a,armeabi]
+
+[ro.product.device]: [j2lte]
+
+[ro.product.locale.language]: [en]
+
+[ro.product.locale.region]: [GB]
+
+[ro.product.manufacturer]: [samsung]
+
+[ro.product.model]: [SM-J200G]
+
+[ro.product.name]: [j2ltedd]
+
+[ro.product_ship]: [true]
+
+[ro.revision]: [4]
+
+[ro.ril.gprsclass]: [10]
+
+[ro.ril.hsxpa]: [1]
+
+[ro.rtn_config]: [unknown]
+
+[ro.runtime.firstboot]: [1423273052965]
+
+[ro.sec.fle.encryption]: [true]
+
+[ro.secure]: [1]
+
+[ro.securestorage.support]: [true]
+
+[ro.security.icd.flagmode]: [multi]
+
+[ro.security.vpnpp.release]: [5.3]
+
+[ro.security_mode]: [1526595584]
+
+[ro.serialno]: [<DEVICE_SERIAL>]
+
+[ro.setupwizard.mode]: [OPTIONAL]
+
+[ro.sf.lcd_density]: [240]
+
+[ro.sku.param.offset]: [unknown]
+
+[ro.sn.param.offset]: [unknown]
+
+[ro.telephony.default_network]: [9]
+
+[ro.warranty_bit]: [1]
+
+[ro.wifi.channels]: []
+
+[ro.zygote]: [zygote32]
+
+[sec.fle.encryption.status]: [Dec NewFile IncludeMedia]
+
+[security.ASKS.policy_version]: [161011]
+
+[security.mdpp.mass]: [skmm]
+
+[selinux.policy_version]: [SEPF_SM-J200G_5.1.1_0073]
+
+[selinux.reload_policy]: [1]
+
+[selinux.sec.restorecon]: [1]
+
+[service.adb.tcp.port]: [5555]
+
+[service.bootanim.exit]: [0]
+
+[service.brcm.fm.start_mute]: [4]
+
+[service.camera.running]: [0]
+
+[service.media.powersnd]: [1]
+
+[storage.mmc.size]: [7818182656]
+
+[sys.boot_completed]: [1]
+
+[sys.cameramode.blackbox]: [0]
+
+[sys.cameramode.vtcall]: [0]
+
+[sys.config.samp_spcm_enable]: [true]
+
+[sys.dockstate]: [0]
+
+[sys.enterprise.billing.version]: [1.2.0]
+
+[sys.enterprise.otp.version]: [1.1.1]
+
+[sys.hangouts.fps]: [-1]
+
+[sys.isdumpstaterunning]: [0]
+
+[sys.knox.exists]: [0]
+
+[sys.knox.store]: [0]
+
+[sys.mobicoredaemon.enable]: [true]
+
+[sys.settings_global_version]: [1]
+
+[sys.settings_system_version]: [45]
+
+[sys.siop.level]: [5]
+
+[sys.ssrm.mdnie]: [-1]
+
+[sys.sysctl.compact_memory]: [1]
+
+[sys.sysctl.extra_free_kbytes]: [6075]
+
+[sys.usb.config]: [mtp,adb]
+
+[sys.usb.state]: [mtp,adb]
+
+[system.camera.CC.disable]: [0]
+
+[telephony.lteOnCdmaDevice]: [0]
+
+[vold.pfe]: [deactivated]
+
+[vold.post_fs_data_done]: [1]
+
+[vzw.os.rooted]: [false]
+
+[wifi.interface]: [wlan0]
+
+[wlan.driver.status]: [unloaded]
+

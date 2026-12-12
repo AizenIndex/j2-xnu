@@ -1,0 +1,15 @@
+﻿[+] Unpacked j2-xnu\backups\BOOT.img -> j2-xnu\src\milestone0\unpacked
+    - Kernel (zImage): 5301544 bytes
+    - Ramdisk (GZ): 2218775 bytes (boot.img-ramdisk.cpio.gz)
+    - Device Tree (DTB): 90112 bytes
+[+] Repacked ramdisk (GZ) -> j2-xnu\src\milestone0\unpacked\new-ramdisk.gz (90 bytes)
+[+] Repacked boot image -> j2-xnu\src\milestone0\boot-hello.img (98304 bytes)
+=== boot-hello.img HEADER & VERIFICATION ===
+size=98304 bytes (max 13631488), sha256=d17dc289219090e1d9d3cbdf051662f66fb9e4bf03b3355764b82d888ce63ee1
+magic=b'ANDROID!', k_size=3044, k_addr=0x10008000, r_size=90, r_addr=0x11000000
+s_size=0, s_addr=0x0, tags_addr=0x10000100, page_size=2048, dt_size=90112, os_ver=0x0
+board=b'SYSMAGIC000K', cmdline=b'', hdr_id_sha1=37460ded05b140527a59eef19cc7df6fe94e8592
+DTBH magic at offset 8192: b'DTBH', zImage magic at 0x824: 0x16f2818
+=== boot-hello.tar.md5 VERIFICATION ===
+size=102449 bytes, sha256=66a08b0b7ff9183822741485eb03d7cf15fc44f7b4c6becfd0a1823195f0d6f4
+trailer=b'f1770d5532b7ac1cb19bd2e4f10e41d8  boot-hello.tar\n', member=boot.img (98304 bytes), inner sha256==boot-hello.img? True

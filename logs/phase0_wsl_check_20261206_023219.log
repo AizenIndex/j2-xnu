@@ -1,0 +1,44 @@
+﻿=== TIMESTAMP: 2026-12-06T02:32:19.5893147+05:30 ===
+--- WSL UBUNTU TOOLS ---
+/usr/bin/gcc
+/usr/bin/make
+/usr/bin/ld
+/usr/bin/as
+/usr/bin/objcopy
+/usr/bin/python3
+/usr/bin/git
+
+--- WSL UBUNTU MISSING CHECK ---
+gcc : /usr/bin/gcc
+clang : MISSING
+make : /usr/bin/make
+ld : /usr/bin/ld
+as : /usr/bin/as
+objcopy : /usr/bin/objcopy
+dtc : MISSING
+python3 : /usr/bin/python3
+git : /usr/bin/git
+arm-linux-gnueabi-gcc : MISSING
+arm-linux-gnueabihf-gcc : MISSING
+arm-none-eabi-gcc : MISSING
+aarch64-linux-gnu-gcc : MISSING
+lz4 : MISSING
+mkbootimg : MISSING
+heimdall : MISSING
+7z : MISSING
+--- SEARCH C:\ and USERPROFILE ---
+FOUND: C:\Python314\Lib\encodings
+FOUND: C:\Windows\WinSxS\amd64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.10068_none_b3217e21f6676d23
+FOUND: C:\Windows\WinSxS\amd64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.9549_none_068fc386f91bc9e7
+FOUND: C:\Windows\WinSxS\amd64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.9974_none_0667f69cf939058b
+FOUND: C:\Windows\WinSxS\amd64_microsoft-windows-wmi-text-encoding_31bf3856ad364e35_10.0.26100.1150_none_5568b783ebfa80b8
+FOUND: C:\Windows\WinSxS\amd64_system.security.cryptography.encoding_b03f5f7f11d50a3a_4.0.15912.0_none_57cdcd82c3d9710c
+FOUND: C:\Windows\WinSxS\amd64_system.security.cryptography.encoding_b03f5f7f11d50a3a_4.0.15928.121_none_50f0bf05cad93525
+FOUND: C:\Windows\WinSxS\amd64_system.text.encoding.extensions_b03f5f7f11d50a3a_4.0.15912.0_none_68fda866b7345c0f
+FOUND: C:\Windows\WinSxS\amd64_system.text.encoding.extensions_b03f5f7f11d50a3a_4.0.15928.121_none_622099e9be342028
+FOUND: C:\Windows\WinSxS\amd64_system.text.encoding_b03f5f7f11d50a3a_4.0.15912.0_none_e9da344a55941e77
+FOUND: C:\Windows\WinSxS\amd64_system.text.encoding_b03f5f7f11d50a3a_4.0.15928.121_none_e2fd25cd5c93e290
+FOUND: C:\Windows\WinSxS\wow64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.10068_none_bd7628742ac82f1e
+FOUND: C:\Windows\WinSxS\wow64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.9549_none_10e46dd92d7c8be2
+FOUND: C:\Windows\WinSxS\wow64_microsoft-windows-t..r-decodingresources_31bf3856ad364e35_10.0.26100.9974_none_10bca0ef2d99c786
+FOUND: C:\Windows\WinSxS\wow64_microsoft-windows-wmi-text-encoding_31bf3856ad364e35_10.0.26100.1_none_c0c9b9bfd8fdf4b5

@@ -1,0 +1,45 @@
+﻿Timer List Version: v0.7
+
+HRTIMER_MAX_CLOCK_BASES: 4
+
+now at 6634031132895 nsecs
+
+
+
+cpu: 0
+
+ clock 0:
+
+  .base:       00000000
+
+  .index:      0
+
+  .resolution: 1 nsecs
+
+  .get_time:   ktime_get
+
+  .offset:     0 nsecs
+
+active timers:
+
+ #0: <00000000>, tick_sched_timer, S:01
+
+ # expires at 6634035000000-6634035000000 nsecs [in 3869298 to 3869298 nsecs]
+
+ #1: <00000000>, hrtimer_wakeup, S:01
+
+ # expires at 6634211022779-6634211072779 nsecs [in 179892077 to 179942077 nsecs]
+
+ #2: <00000000>, hrtimer_wakeup, S:01
+
+ # expires at 6634240487202-6634240537202 nsecs [in 209356500 to 209406500 nsecs]
+
+ #3: <00000000>, hrtimer_wakeup, S:01
+
+ # expires at 6634603501241-6634608501230 nsecs [in 572370539 to 577370528 nsecs]
+
+ #4: <00000000>, hrtimer_wakeup, S:01
+
+ # expires at 6634756507010-6634756557010 nsecs [in 725376308 to 725426308 nsecs]
+
+ #5: <00000000>, sched_rt_period_timer, S:01

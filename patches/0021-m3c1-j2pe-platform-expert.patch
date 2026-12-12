@@ -1,0 +1,95 @@
+diff --git a/iokit/Kernel/IOPlatformExpert.cpp b/iokit/Kernel/IOPlatformExpert.cpp
+index 7372f79..d83093a 100644
+--- a/iokit/Kernel/IOPlatformExpert.cpp
++++ b/iokit/Kernel/IOPlatformExpert.cpp
+@@ -1785,3 +1785,55 @@ bool IOPanicPlatform::start(IOService * provider) {
+     return false;
+ }
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++
++extern "C" int printf(const char *fmt, ...);
++
++/*
++ * Minimal IODTPlatformExpert subclass for SM-J200G (Exynos 3475).
++ */
++class J2PE : public IODTPlatformExpert {
++    OSDeclareDefaultStructors(J2PE);
++
++public:
++    IOService * probe(IOService * provider, SInt32 * score) APPLE_KEXT_OVERRIDE;
++    bool start(IOService * provider) APPLE_KEXT_OVERRIDE;
++    const char * deleteList(void) APPLE_KEXT_OVERRIDE;
++    const char * excludeList(void) APPLE_KEXT_OVERRIDE;
++};
++
++#undef super
++#define super IODTPlatformExpert
++OSDefineMetaClassAndStructors(J2PE, IODTPlatformExpert);
++
++IOService * J2PE::probe(IOService * provider, SInt32 * score)
++{
++    IOService * matched = super::probe(provider, score);
++    printf("J2PE: probe %s (score=%d)\n", matched ? "matched" : "miss",
++           score ? (int)*score : 0);
++    return matched;
++}
++
++bool J2PE::start(IOService * provider)
++{
++    printf("J2PE: start begin\n");
++    if (!super::start(provider)) {
++        printf("J2PE: start failed\n");
++        return false;
++    }
++    printf("J2PE: start end\n");
++    return true;
++}
++
++const char * J2PE::deleteList(void)
++{
++    return "('__none__')";
++}
++
++const char * J2PE::excludeList(void)
++{
++    return "('chosen', 'memory-map', 'cpus')";
++}
++
++#endif /* ARM_BOARD_CONFIG_EXYNOS3475 */
++
+diff --git a/iokit/KernelConfigTables.cpp b/iokit/KernelConfigTables.cpp
+index de08bbf..579b0ac 100644
+--- a/iokit/KernelConfigTables.cpp
++++ b/iokit/KernelConfigTables.cpp
+@@ -32,6 +32,22 @@
+  * Version 2.0.
+  */
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++const char * gIOKernelConfigTables =
++"("
++"   {"
++"     'IOClass'         = J2PE;"
++"     'IOProviderClass' = IOPlatformExpertDevice;"
++"     'IONameMatch'     = 'ARM,Exynos3475';"
++"     'IOProbeScore'    = 10000:32;"
++"   },"
++"   {"
++"     'IOClass'         = IOPanicPlatform;"
++"     'IOProviderClass' = IOPlatformExpertDevice;"
++"     'IOProbeScore'    = 0:32;"
++"   }"
++")";
++#else
+ const char * gIOKernelConfigTables =
+ "("
+ "   {"
+@@ -40,6 +56,7 @@ const char * gIOKernelConfigTables =
+ "     'IOProbeScore'    = 0:32;"
+ "   }"
+ ")";
++#endif
+ 
+ /* This stuff is no longer used at all but was exported in prior
+  * releases, so we'll keep them around for PPC/i386 only.

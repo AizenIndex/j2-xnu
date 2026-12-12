@@ -1,0 +1,27 @@
+﻿=== TIMESTAMP: 2026-12-06T02:31:39.1406611+05:30 ===
+--- PHONE: SU CHECK ---
+/system/bin/su: No such file or directory
+
+/system/xbin/su: No such file or directory
+
+/sbin/su: Permission denied
+
+uid=2000(shell) gid=2000(shell) groups=1003(graphics),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats) context=u:r:shell:s0
+
+
+--- WSL UBUNTU TOOLS ---
+wsl.exe : bash: line 2: syntax error: unexpected end of file
+At line:1 char:709
++ ... }"; done'; $out += ($wslCmd | & wsl -d Ubuntu -- bash -s 2>&1 | Out-S ...
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (bash: line 2: s...ted end of file:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+--- SEARCH ODIN/HEIMDALL/7Z ---
+FOUND: C:\Program Files\7-Zip\7z.dll
+FOUND: C:\Program Files\7-Zip\7z.exe
+FOUND: C:\Program Files\7-Zip\7z.sfx
+FOUND: C:\Program Files\7-Zip\7zCon.sfx
+FOUND: C:\Program Files\7-Zip\7zFM.exe
+FOUND: C:\Program Files\7-Zip\7zG.exe

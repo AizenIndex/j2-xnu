@@ -1,0 +1,406 @@
+diff --git a/iokit/Kernel/IOLib.cpp b/iokit/Kernel/IOLib.cpp
+index 73057d7..eaddcd0 100644
+--- a/iokit/Kernel/IOLib.cpp
++++ b/iokit/Kernel/IOLib.cpp
+@@ -1114,9 +1114,21 @@ vm_offset_t OSKernelStackRemaining( void )
+ /*
+  * Spin for indicated number of milliseconds.
+  */
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++extern "C" {
++extern volatile int m3c_in_j2pe_start;
++void kprintf(const char *fmt, ...);
++}
++#define J2PE_WAIT_TRACE(fmt, ...) do { if (m3c_in_j2pe_start) kprintf("J2PE-TRACE: " fmt "\n", ##__VA_ARGS__); } while (0)
++#else
++#define J2PE_WAIT_TRACE(fmt, ...) do { } while (0)
++#endif
++
+ void IOSleep(unsigned milliseconds)
+ {
++    J2PE_WAIT_TRACE(">IOSleep(%u)", milliseconds);
+     delay_for_interval(milliseconds, kMillisecondScale);
++    J2PE_WAIT_TRACE("<IOSleep");
+ }
+ 
+ /*
+@@ -1125,7 +1137,9 @@ void IOSleep(unsigned milliseconds)
+  */
+ void IOSleepWithLeeway(unsigned intervalMilliseconds, unsigned leewayMilliseconds)
+ {
++    J2PE_WAIT_TRACE(">IOSleepWL(%u)", intervalMilliseconds);
+     delay_for_interval_with_leeway(intervalMilliseconds, leewayMilliseconds, kMillisecondScale);
++    J2PE_WAIT_TRACE("<IOSleepWL");
+ }
+ 
+ /*
+@@ -1133,7 +1147,9 @@ void IOSleepWithLeeway(unsigned intervalMilliseconds, unsigned leewayMillisecond
+  */
+ void IODelay(unsigned microseconds)
+ {
++    J2PE_WAIT_TRACE(">IODelay(%u)", microseconds);
+     delay_for_interval(microseconds, kMicrosecondScale);
++    J2PE_WAIT_TRACE("<IODelay");
+ }
+ 
+ /*
+@@ -1141,7 +1157,9 @@ void IODelay(unsigned microseconds)
+  */
+ void IOPause(unsigned nanoseconds)
+ {
++    J2PE_WAIT_TRACE(">IOPause(%u)", nanoseconds);
+     delay_for_interval(nanoseconds, kNanosecondScale);
++    J2PE_WAIT_TRACE("<IOPause");
+ }
+ 
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+diff --git a/iokit/Kernel/IOPMrootDomain.cpp b/iokit/Kernel/IOPMrootDomain.cpp
+index b6ee3bc..545e396 100644
+--- a/iokit/Kernel/IOPMrootDomain.cpp
++++ b/iokit/Kernel/IOPMrootDomain.cpp
+@@ -1091,6 +1091,16 @@ static const OSSymbol * gIOPMSettingSilentRunningKey;
+ static const OSSymbol * gIOPMUserTriggeredFullWakeKey;
+ static const OSSymbol * gIOPMUserIsActiveKey;
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++extern "C" {
++extern volatile int m3c_in_j2pe_start;
++void kprintf(const char *fmt, ...);
++}
++#define J2PE_TRACE(fmt, ...) do { if (m3c_in_j2pe_start) kprintf("J2PE-TRACE: " fmt "\n", ##__VA_ARGS__); } while (0)
++#else
++#define J2PE_TRACE(fmt, ...) do { } while (0)
++#endif
++
+ //******************************************************************************
+ // start
+ //
+@@ -1107,7 +1117,10 @@ bool IOPMrootDomain::start( IOService * nub )
+     IONotifier   *   notifier;
+ #endif
+ 
++    J2PE_TRACE(">IOPMrootDomain::start");
++    J2PE_TRACE(">PM::super::start");
+     super::start(nub);
++    J2PE_TRACE("<PM::super::start");
+ 
+     gRootDomain = this;
+     gIOPMSettingAutoWakeCalendarKey = OSSymbol::withCString(kIOPMSettingAutoWakeCalendarKey);
+@@ -1229,7 +1242,9 @@ bool IOPMrootDomain::start( IOService * nub )
+     setProperty(kIOPMSystemCapabilitiesKey, _currentCapability, 64);
+ 
+     queuedSleepWakeUUIDString = NULL;
++    J2PE_TRACE(">initBootSessionUUID");
+     initializeBootSessionUUID();
++    J2PE_TRACE("<initBootSessionUUID");
+     pmStatsAppResponses     = OSArray::withCapacity(5);
+     _statsNameKey           = OSSymbol::withCString(kIOPMStatsNameKey);
+     _statsPIDKey            = OSSymbol::withCString(kIOPMStatsPIDKey);
+@@ -1265,7 +1280,9 @@ bool IOPMrootDomain::start( IOService * nub )
+     preventIdleSleepList = OSSet::withCapacity(8);
+     preventSystemSleepList = OSSet::withCapacity(2);
+ 
++    J2PE_TRACE(">PMinit");
+     PMinit();   // creates gIOPMWorkLoop
++    J2PE_TRACE("<PMinit");
+     gIOPMWorkLoop = getIOPMWorkloop();
+ 
+     // Create IOPMPowerStateQueue used to queue external power
+@@ -1279,11 +1296,17 @@ bool IOPMrootDomain::start( IOService * nub )
+     patriarch = new IORootParent;
+     patriarch->init();
+     patriarch->attach(this);
++    J2PE_TRACE(">patriarch::start");
+     patriarch->start(this);
+     patriarch->addPowerChild(this);
++    J2PE_TRACE("<patriarch::start");
+ 
++    J2PE_TRACE(">registerPowerDriver");
+     registerPowerDriver(this, ourPowerStates, NUM_POWER_STATES);
++    J2PE_TRACE("<registerPowerDriver");
++    J2PE_TRACE(">changePowerStateToPriv");
+     changePowerStateToPriv(ON_STATE);
++    J2PE_TRACE("<changePowerStateToPriv");
+ 
+     // install power change handler
+     gSysPowerDownNotifier = registerPrioritySleepWakeInterest( &sysPowerDownHandler, this, 0);
+@@ -1333,7 +1356,9 @@ bool IOPMrootDomain::start( IOService * nub )
+     // 'DisplayDims' here redundantly to get it published early and at all.
+     OSDictionary * matching;
+     matching = serviceMatching("IOPMPowerSource");
++    J2PE_TRACE(">getMatchingServices");
+     psIterator = getMatchingServices( matching );
++    J2PE_TRACE("<getMatchingServices");
+     if (matching) matching->release();
+     if( psIterator && psIterator->getNextObject() )
+     {
+@@ -1361,10 +1386,15 @@ bool IOPMrootDomain::start( IOService * nub )
+     sysctl_register_oid(&sysctl__kern_progressoptions);
+ 
+ #if HIBERNATION
++    J2PE_TRACE(">IOHibernateSystemInit");
+     IOHibernateSystemInit(this);
++    J2PE_TRACE("<IOHibernateSystemInit");
+ #endif
+ 
++    J2PE_TRACE(">PM::registerService");
+     registerService();                      // let clients find us
++    J2PE_TRACE("<PM::registerService");
++    J2PE_TRACE("<IOPMrootDomain::start");
+ 
+     return true;
+ }
+@@ -3322,7 +3352,9 @@ void IOPMrootDomain::initializeBootSessionUUID(void)
+     uuid_t          new_uuid;
+     uuid_string_t   new_uuid_string;
+ 
++    J2PE_TRACE(">uuid_generate");
+     uuid_generate(new_uuid);
++    J2PE_TRACE("<uuid_generate");
+     uuid_unparse_upper(new_uuid, new_uuid_string);
+     memcpy(bootsessionuuid_string, new_uuid_string, sizeof(uuid_string_t));
+ 
+diff --git a/iokit/Kernel/IOPlatformExpert.cpp b/iokit/Kernel/IOPlatformExpert.cpp
+index d83093a..797363e 100644
+--- a/iokit/Kernel/IOPlatformExpert.cpp
++++ b/iokit/Kernel/IOPlatformExpert.cpp
+@@ -92,6 +92,16 @@ static IODTNVRAM *gIOOptionsEntry;
+ 
+ OSSymbol * gPlatformInterruptControllerName;
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++extern "C" {
++volatile int m3c_in_j2pe_start = 0;
++void kprintf(const char *fmt, ...);
++}
++#define J2PE_TRACE(fmt, ...) do { if (m3c_in_j2pe_start) kprintf("J2PE-TRACE: " fmt "\n", ##__VA_ARGS__); } while (0)
++#else
++#define J2PE_TRACE(fmt, ...) do { } while (0)
++#endif
++
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+ 
+ bool IOPlatformExpert::attach( IOService * provider )
+@@ -109,8 +119,10 @@ bool IOPlatformExpert::start( IOService * provider )
+     OSData *		busFrequency;
+     uint32_t		debugFlags;
+ 
+-    
+-    if (!super::start(provider))
++    J2PE_TRACE(">IOService::start");
++    bool ok = super::start(provider);
++    J2PE_TRACE("<IOService::start=%d", ok ? 1 : 0);
++    if (!ok)
+       return false;
+     
+     // Override the mapper present flag is requested by boot arguments, if SIP disabled.
+@@ -148,7 +160,9 @@ bool IOPlatformExpert::start( IOService * provider )
+     setPlatform( this );
+     gIOPlatform = this;
+     
++    J2PE_TRACE(">PMInstantiatePowerDomains");
+     PMInstantiatePowerDomains();
++    J2PE_TRACE("<PMInstantiatePowerDomains");
+     
+     // Parse the serial-number data and publish a user-readable string
+     OSData* mydata = (OSData*) (provider->getProperty("serial-number"));
+@@ -167,7 +181,10 @@ bool IOPlatformExpert::start( IOService * provider )
+     }
+ #endif
+ 
+-    return( configure(provider) );
++    J2PE_TRACE(">configure");
++    bool cfg_ok = configure(provider);
++    J2PE_TRACE("<configure=%d", cfg_ok ? 1 : 0);
++    return( cfg_ok );
+ }
+ 
+ bool IOPlatformExpert::configure( IOService * provider )
+@@ -447,7 +464,9 @@ void IOPlatformExpert::PMInstantiatePowerDomains ( void )
+     root = new IOPMrootDomain;
+     root->init();
+     root->attach(this);
++    J2PE_TRACE(">PMroot::start");
+     root->start(this);
++    J2PE_TRACE("<PMroot::start");
+ }
+ 
+ 
+@@ -1321,10 +1340,15 @@ IOService * IODTPlatformExpert::probe( IOService * provider,
+ 
+ bool IODTPlatformExpert::configure( IOService * provider )
+ {
+-    if( !super::configure( provider))
++    J2PE_TRACE(">PE::configure");
++    bool ok = super::configure( provider );
++    J2PE_TRACE("<PE::configure=%d", ok ? 1 : 0);
++    if( !ok )
+ 	return( false);
+ 
++    J2PE_TRACE(">processTopLevel");
+     processTopLevel( provider );
++    J2PE_TRACE("<processTopLevel");
+ 
+     return( true );
+ }
+@@ -1351,12 +1375,15 @@ bool IODTPlatformExpert::createNubs( IOService * parent, OSIterator * iter )
+ 
+     if( iter) {
+ 	while( (next = (IORegistryEntry *) iter->getNextObject())) {
+-
++            const char *nname = next->getName();
++            J2PE_TRACE(">createNub(%s)", nname ? nname : "?");
+             if( 0 == (nub = createNub( next )))
+                 continue;
+ 
+             nub->attach( parent );
++            J2PE_TRACE(">regSvc(%s)", nname ? nname : "?");
+             nub->registerService();
++            J2PE_TRACE("<regSvc(%s)", nname ? nname : "?");
+         }
+ 	iter->release();
+     }
+@@ -1400,12 +1427,16 @@ void IODTPlatformExpert::processTopLevel( IORegistryEntry * rootEntry )
+     cpus = rootEntry->childFromPath( "cpus", gIODTPlane);
+     if ( cpus)
+     {
++      J2PE_TRACE(">createNubs(cpus)");
+       createNubs( this, IODTFindMatchingEntries( cpus, kIODTExclusive, 0));
++      J2PE_TRACE("<createNubs(cpus)");
+       cpus->release();
+     }
+ 
+     // publish top level, minus excludeList
++    J2PE_TRACE(">createNubs(root)");
+     createNubs( this, IODTFindMatchingEntries( rootEntry, kIODTExclusive, excludeList()));
++    J2PE_TRACE("<createNubs(root)");
+ }
+ 
+ IOReturn IODTPlatformExpert::getNubResources( IOService * nub )
+@@ -1817,7 +1848,12 @@ IOService * J2PE::probe(IOService * provider, SInt32 * score)
+ bool J2PE::start(IOService * provider)
+ {
+     printf("J2PE: start begin\n");
+-    if (!super::start(provider)) {
++    m3c_in_j2pe_start = 1;
++    J2PE_TRACE(">IODTPE::start");
++    bool ok = super::start(provider);
++    J2PE_TRACE("<IODTPE::start=%d", ok ? 1 : 0);
++    m3c_in_j2pe_start = 0;
++    if (!ok) {
+         printf("J2PE: start failed\n");
+         return false;
+     }
+diff --git a/iokit/Kernel/IOService.cpp b/iokit/Kernel/IOService.cpp
+index 5d4be71..28c6c2c 100644
+--- a/iokit/Kernel/IOService.cpp
++++ b/iokit/Kernel/IOService.cpp
+@@ -3956,6 +3956,13 @@ IOReturn IOService::waitForState( UInt32 mask, UInt32 value,
+         return( kIOReturnSuccess );
+ }
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++extern "C" {
++extern volatile int m3c_in_j2pe_start;
++void kprintf(const char *fmt, ...);
++}
++#endif
++
+ IOReturn IOService::waitQuiet( uint64_t timeout )
+ {
+     IOReturn ret;
+@@ -3971,6 +3978,10 @@ IOReturn IOService::waitQuiet( uint64_t timeout )
+ 
+     enum { kTimeoutExtensions = 4 };
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++    if (m3c_in_j2pe_start)
++        kprintf("J2PE-TRACE: >waitQuiet\n");
++#endif
+     time = mach_absolute_time();
+     kextdWait = false;
+     for (loops = 0; loops < kTimeoutExtensions; loops++)
+@@ -4054,6 +4065,10 @@ IOReturn IOService::waitQuiet( uint64_t timeout )
+     if (string)      IODelete(string, char, 256);
+     if (panicString) IODelete(panicString, char, panicStringLen);
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++    if (m3c_in_j2pe_start)
++        kprintf("J2PE-TRACE: <waitQuiet=0x%x\n", ret);
++#endif
+     return (ret);
+ }
+ 
+diff --git a/osfmk/arm/rtclock.c b/osfmk/arm/rtclock.c
+index e4e3043..24836c2 100644
+--- a/osfmk/arm/rtclock.c
++++ b/osfmk/arm/rtclock.c
+@@ -473,6 +473,11 @@ clock_interval_to_absolutetime_interval(uint32_t   interval,
+ 	*result += (nanosecs * rtclock_sec_divisor) / NSEC_PER_SEC;
+ }
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++#include <pexpert/pexpert.h>
++extern volatile int m3c_in_j2pe_start;
++#endif
++
+ void
+ machine_delay_until(uint64_t interval,
+                     uint64_t deadline)
+@@ -480,6 +485,10 @@ machine_delay_until(uint64_t interval,
+ #pragma unused(interval)
+ 	uint64_t now;
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++	if (m3c_in_j2pe_start)
++		kprintf("J2PE-TRACE: >machine_delay_until\n");
++#endif
+ 	do {
+ #if	__ARM_ENABLE_WFE_
+ #if __arm64__
+@@ -492,4 +501,8 @@ machine_delay_until(uint64_t interval,
+ 
+ 		now = mach_absolute_time();
+ 	} while (now < deadline);
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++	if (m3c_in_j2pe_start)
++		kprintf("J2PE-TRACE: <machine_delay_until\n");
++#endif
+ }
+diff --git a/osfmk/prng/random.c b/osfmk/prng/random.c
+index 5dc056f..2957e34 100644
+--- a/osfmk/prng/random.c
++++ b/osfmk/prng/random.c
+@@ -570,6 +570,10 @@ Reseed(prngContextp pp)
+ }
+ 
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++extern volatile int m3c_in_j2pe_start;
++#endif
++
+ /* export good random numbers to the rest of the kernel */
+ void
+ read_random(void* buffer, u_int numbytes)
+@@ -578,6 +582,10 @@ read_random(void* buffer, u_int numbytes)
+ 	struct ccdrbg_info *infop;
+ 	int ccdrbg_err;
+ 
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++	if (m3c_in_j2pe_start)
++		kprintf("J2PE-TRACE: >read_random(%u)\n", numbytes);
++#endif
+ 	lck_mtx_lock(lock.mutex);
+ 
+ 	pp = current_prng_context();
+@@ -602,6 +610,10 @@ read_random(void* buffer, u_int numbytes)
+ 
+ 	pp->bytes_generated += numbytes;
+ 	lck_mtx_unlock(lock.mutex);
++#if defined(ARM_BOARD_CONFIG_EXYNOS3475)
++	if (m3c_in_j2pe_start)
++		kprintf("J2PE-TRACE: <read_random\n");
++#endif
+ }
+ 
+ int

@@ -1,0 +1,174 @@
+﻿           CPU0       
+
+ 32:          0       GIC  139b0000.pinctrl
+
+ 50:          0       GIC  cp_fail
+
+126:          0       GIC  118f0000.BUSMON_BUS0_GROUP4
+
+127:          0       GIC  130f0000.BUSMON_BUS2_GROUP5
+
+132:          0       GIC  101c0000.watchdog
+
+134:          3       GIC  mct_comp_irq
+
+138:     262605       GIC  mct_tick0
+
+139:          0       GIC  mct_tick1
+
+140:          0       GIC  mct_tick2
+
+141:          0       GIC  mct_tick3
+
+147:          0       GIC  138c0000.pinctrl
+
+148:          0       GIC  138d0000.pinctrl
+
+160:          0       GIC  144a0000.sysmmu
+
+163:          0       GIC  144b0000.sysmmu
+
+170:          5       GIC
+
+171:          0       GIC  mcuctl
+
+224:          0       GIC  14860000.sysmmu
+
+227:          0       GIC  14830000.decon_fb
+
+228:       6328       GIC  14830000.decon_fb
+
+233:       6844       GIC  14800000.dsim
+
+236:      10645       GIC  148d0000.adma
+
+255:       3542       GIC  mobicore
+
+260:          0       GIC  13650000.pdma0
+
+261:          0       GIC  13660000.pdma1
+
+270:       2185       GIC  s3c-hsotg
+
+271:          1       GIC
+
+277:     110294       GIC  dw-mci
+
+278:        357       GIC  dw-mci
+
+279:         24       GIC  dw-mci
+
+282:          0       GIC  13750000.pinctrl
+
+313:      18136       GIC  11400000.mali
+
+314:      14817       GIC  11400000.mali
+
+315:         73       GIC  11400000.mali
+
+384:          0       GIC  12c00000.scaler
+
+385:          0       GIC  12c10000.scaler
+
+386:          0       GIC  12c80000.sysmmu
+
+389:          0       GIC  12c20000.jpeg
+
+390:         20       GIC  12c30000.mfc0
+
+391:          0       GIC  12c90000.sysmmu
+
+412:          0       GIC  10510100.BUSMON_NRT_GROUP1
+
+413:          0       GIC  10500400.BUSMON_RT_GROUP2
+
+414:          0       GIC  10520000.BUSMON_PERI_GROUP3
+
+415:         31       GIC  104b0000.mcu_ipc
+
+417:          0       GIC  104e0000.pinctrl
+
+426:      11759       GIC  104c0000.hsi2c
+
+455:          3       GIC  13820000.uart
+
+457:      53608       GIC  13840000.i2c
+
+458:         99       GIC  13850000.i2c
+
+459:     163061       GIC  13860000.i2c
+
+460:      47205       GIC  13870000.hsi2c
+
+461:         27       GIC  13880000.hsi2c
+
+462:       1791       GIC  138a0000.hsi2c
+
+463:          0       GIC  138b0000.hsi2c
+
+467:          0       GIC  10030000.tmuctrl
+
+470:          0       GIC  138e0000.pinctrl
+
+471:      11231       GIC  13900000.adc
+
+472:       1306       GIC  139c0000.pinctrl
+
+511:          0       GIC  cp_wdt
+
+512:          0  exynos_wkup_irq_chip  s2mpu04
+
+523:          0   s2mpu04  rtc-alarm0
+
+530:          0  exynos_wkup_irq_chip  k2hh_accel
+
+532:          0  exynos_wkup_irq_chip  muic-irq
+
+533:          0    sm5703  aicl
+
+539:          0    sm5703  otffail
+
+549:          0    sm5703  topoff
+
+550:          0    sm5703  done
+
+557:          0  exynos_wkup_irq_chip  sm5703
+
+560:          6  exynos_gpio_irq_chip  sec_touchkey_driver
+
+561:       1295  exynos_gpio_irq_chip  bt532_ts_device
+
+562:          0  exynos_wkup_irq_chip  bt_host_wake
+
+563:          1  exynos_wkup_irq_chip  tflash_det
+
+565:          0  exynos_wkup_irq_chip  fuelgauge-irq
+
+566:          0  exynos_wkup_irq_chip  cod3025_theaded_isr
+
+567:          2  exynos_wkup_irq_chip  gpio-keys: KEY_POWER
+
+568:          0  exynos_wkup_irq_chip  gpio-keys: KEY_VOLUMEDOWN
+
+569:          0  exynos_wkup_irq_chip  gpio-keys: KEY_VOLUMEUP
+
+570:         10  exynos_wkup_irq_chip  gpio-keys: KEY_HOMEPAGE
+
+571:          0  exynos_wkup_irq_chip  battery-irq
+
+IPI0:          0  CPU wakeup interrupts
+
+IPI1:          0  Timer broadcast interrupts
+
+IPI2:      67362  Rescheduling interrupts
+
+IPI3:         15  Function call interrupts
+
+IPI4:          1  Single function call interrupts
+
+IPI5:          0  CPU stop interrupts
+
+IPI6:          0  CPU backtrace
+
+Err:          0
+

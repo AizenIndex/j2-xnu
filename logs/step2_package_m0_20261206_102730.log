@@ -1,0 +1,5 @@
+﻿[+] Unpacked j2-xnu\backups\BOOT.img -> j2-xnu\src\milestone0\unpacked
+    - Kernel (zImage): 5301544 bytes
+    - Ramdisk (GZ): 2218775 bytes (boot.img-ramdisk.cpio.gz)
+    - Device Tree (DTB): 90112 bytes
+[+] Repacked ramdisk (GZ) -> j2-xnu\src\milestone0\unpacked\new-ramdisk.gz (90 bytes)

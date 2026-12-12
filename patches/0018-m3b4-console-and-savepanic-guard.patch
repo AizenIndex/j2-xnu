@@ -1,0 +1,110 @@
+diff --git a/osfmk/arm/model_dep.c b/osfmk/arm/model_dep.c
+index 1ae4b3c..204d0c7 100644
+--- a/osfmk/arm/model_dep.c
++++ b/osfmk/arm/model_dep.c
+@@ -598,6 +598,11 @@ void
+ SavePanicInfo(
+ 	const char *message, __unused uint64_t panic_options)
+ {
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	if (panic_info == NULL) {
++		return;
++	}
++#endif
+ 
+ 	/* This should be initialized by the time we get here */
+ 	assert(panic_info->eph_panic_log_offset != 0);
+diff --git a/osfmk/console/video_scroll.c b/osfmk/console/video_scroll.c
+index cdfef7d..36cd4f2 100644
+--- a/osfmk/console/video_scroll.c
++++ b/osfmk/console/video_scroll.c
+@@ -32,12 +32,20 @@
+ void
+ video_scroll_up(void * start, void * end, void * dest)
+ {
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	bcopy(start, dest, ((char *)end - (char *)start));
++#else
+ 	bcopy(start, dest, ((char *)end - (char *)start) << 2);
++#endif
+ }
+ 
+ void video_scroll_down(void * start, /* HIGH addr */
+                        void * end,   /* LOW addr */
+                        void * dest)  /* HIGH addr */
+ {
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	bcopy(end, dest, ((char *)start - (char *)end));
++#else
+ 	bcopy(end, dest, ((char *)start - (char *)end) << 2);
++#endif
+ }
+diff --git a/pexpert/arm/pe_init.c b/pexpert/arm/pe_init.c
+index 70d5e54..16b1d51 100644
+--- a/pexpert/arm/pe_init.c
++++ b/pexpert/arm/pe_init.c
+@@ -383,9 +383,19 @@ PE_create_console(void)
+ 	 */
+ 	check_for_panic_log();
+ 
+-	if (PE_state.video.v_display)
++	if (PE_state.video.v_display) {
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++		int verbose_console = 0;
++		if (PE_parse_boot_argn("-v", &verbose_console, sizeof(verbose_console)) && verbose_console) {
++			PE_initialize_console(&PE_state.video, kPETextMode);
++			PE_initialize_console(NULL, kPEAcquireScreen);
++		} else {
++			PE_initialize_console(&PE_state.video, kPEGraphicsMode);
++		}
++#else
+ 		PE_initialize_console(&PE_state.video, kPEGraphicsMode);
+-	else
++#endif
++	} else
+ 		PE_initialize_console(&PE_state.video, kPETextMode);
+ }
+ 
+diff --git a/pexpert/arm/pe_kprintf.c b/pexpert/arm/pe_kprintf.c
+index c0ec137..c99d351 100644
+--- a/pexpert/arm/pe_kprintf.c
++++ b/pexpert/arm/pe_kprintf.c
+@@ -16,6 +16,24 @@
+ /* Globals */
+ void            (*PE_kputc) (char c) = 0;
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++extern void vcputc(int l, int u, int c);
++extern boolean_t console_is_serial(void);
++extern unsigned int not_in_kdp;
++
++static void
++m3b_kputc(char c)
++{
++	serial_putc(c);
++	if (not_in_kdp && !console_is_serial()) {
++		vcputc(0, 0, (unsigned char)c);
++		if (c == '\n') {
++			vcputc(0, 0, '\r');
++		}
++	}
++}
++#endif
++
+ SECURITY_READ_ONLY_LATE(unsigned int)    disable_serial_output = TRUE;
+ 
+ decl_simple_lock_data(static, kprintf_lock)
+@@ -35,8 +53,13 @@ PE_init_kprintf(boolean_t vm_initialized)
+ 			if (boot_arg & DB_KPRT)
+ 				disable_serial_output = FALSE;
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++		if (serial_init())
++			PE_kputc = m3b_kputc;
++#else
+ 		if (serial_init())
+ 			PE_kputc = serial_putc;
++#endif
+ 		else
+ 			PE_kputc = cnputc;
+ 	}

@@ -1,0 +1,48 @@
+diff --git a/pexpert/pexpert/arm/Makefile b/pexpert/pexpert/arm/Makefile
+index d5b46d1..a5dc862 100644
+--- a/pexpert/pexpert/arm/Makefile
++++ b/pexpert/pexpert/arm/Makefile
+@@ -11,6 +11,7 @@ DATAFILES = \
+ 	board_config.h \
+ 	boot.h \
+ 	consistent_debug.h \
++	Exynos3475.h \
+ 	PL192_VIC.h \
+ 	protos.h \
+ 	S3cUART.h \
+diff --git a/pexpert/pexpert/arm/board_config.h b/pexpert/pexpert/arm/board_config.h
+index 13ccdb5..583e619 100644
+--- a/pexpert/pexpert/arm/board_config.h
++++ b/pexpert/pexpert/arm/board_config.h
+@@ -34,4 +34,14 @@
+ #define PEXPERT_NO_3X_IMAGES	1
+ #endif  /* ARM_BOARD_CONFIG_T8004 */
+ 
++#ifdef ARM_BOARD_CONFIG_EXYNOS3475
++#define ARMA7
++#define __XNU_UP__
++#include <pexpert/arm/Exynos3475.h>
++#define ARM_BOARD_WFE_TIMEOUT_NS 1000
++#define __ARM_L2CACHE_SIZE_LOG__ 18
++#define ARM_BOARD_CLASS_EXYNOS3475
++#define PEXPERT_NO_3X_IMAGES	1
++#endif  /* ARM_BOARD_CONFIG_EXYNOS3475 */
++
+ #endif /* ! _PEXPERT_ARM_BOARD_CONFIG_H */
+diff --git a/pexpert/pexpert/arm/Exynos3475.h b/pexpert/pexpert/arm/Exynos3475.h
+new file mode 100644
+--- /dev/null
++++ b/pexpert/pexpert/arm/Exynos3475.h
+@@ -0,0 +1,12 @@
++/*
++ * Exynos 3475 (SM-J200G) minimal board definitions for XNU bring-up.
++ */
++
++#ifndef _PEXPERT_ARM_EXYNOS3475_H
++#define _PEXPERT_ARM_EXYNOS3475_H
++
++#ifndef ASSEMBLER
++#include <pexpert/arm/S3cUART.h>
++#endif
++
++#endif /* ! _PEXPERT_ARM_EXYNOS3475_H */

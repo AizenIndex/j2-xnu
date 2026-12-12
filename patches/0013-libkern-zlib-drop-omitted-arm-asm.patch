@@ -1,0 +1,9 @@
+diff --git a/libkern/conf/files.arm b/libkern/conf/files.arm
+index 28a08b0..66e8a01 100644
+--- a/libkern/conf/files.arm
++++ b/libkern/conf/files.arm
+@@ -1,3 +1,2 @@
+-libkern/zlib/arm/inffastS.s			optional zlib
+-libkern/zlib/arm/adler32vec.s		optional zlib
++# libkern/zlib/arm/inffastS.s and adler32vec.s omitted in Apple OSS drop; generic C used
+ 

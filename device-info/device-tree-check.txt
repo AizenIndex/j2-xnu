@@ -1,0 +1,242 @@
+﻿-r--r--r-- root     root            4 2015-02-07 08:55 #address-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:55 #size-cells
+
+dr-xr-xr-x root     root              2015-02-07 08:55 BUSMON_BUS0_GROUP4@118F0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 BUSMON_BUS2_GROUP5@130F0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 BUSMON_NRT_GROUP1@10510100
+
+dr-xr-xr-x root     root              2015-02-07 08:55 BUSMON_PERI_GROUP3@10520000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 BUSMON_RT_GROUP2@10500400
+
+dr-xr-xr-x root     root              2015-02-07 08:55 adc@13900000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 aliases
+
+dr-xr-xr-x root     root              2015-02-07 08:55 amba
+
+dr-xr-xr-x root     root              2015-02-07 08:55 argos
+
+dr-xr-xr-x root     root              2015-02-07 08:55 battery
+
+dr-xr-xr-x root     root              2015-02-07 08:55 battery_params
+
+dr-xr-xr-x root     root              2015-02-07 08:55 bluetooth
+
+dr-xr-xr-x root     root              2015-02-07 08:55 bt_dummy
+
+dr-xr-xr-x root     root              2015-02-07 08:55 bus_int
+
+dr-xr-xr-x root     root              2015-02-07 08:55 bus_mif
+
+dr-xr-xr-x root     root              2015-02-07 08:55 but_zones
+
+dr-xr-xr-x root     root              2015-02-07 08:55 charger
+
+dr-xr-xr-x root     root              2015-02-07 08:55 chipid@10000000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 chosen
+
+dr-xr-xr-x root     root              2015-02-07 08:55 clock-controller@0x10010000
+
+-r--r--r-- root     root           41 2015-02-07 08:55 compatible
+
+dr-xr-xr-x root     root              2015-02-07 08:55 coresight
+
+dr-xr-xr-x root     root              2015-02-07 08:55 cp_dummy
+
+dr-xr-xr-x root     root              2015-02-07 08:55 cpus
+
+dr-xr-xr-x root     root              2015-02-07 08:55 decon_board_list
+
+dr-xr-xr-x root     root              2015-02-07 08:55 decon_fb@14830000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 dsim@14800000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 dummy-codec
+
+dr-xr-xr-x root     root              2015-02-07 08:55 dwmmc0@13540000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 dwmmc1@13550000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 dwmmc2@13560000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fimc_is@14400000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fimc_is_sensor@14410000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fimc_is_sensor@14411000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 firmware@02055000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fixed-rate-clocks
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fixedregulator@0
+
+dr-xr-xr-x root     root              2015-02-07 08:55 fm_dummy
+
+dr-xr-xr-x root     root              2015-02-07 08:55 gpio_keys
+
+dr-xr-xr-x root     root              2015-02-07 08:55 gps
+
+dr-xr-xr-x root     root              2015-02-07 08:55 hsi2c@104C0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 hsi2c@13870000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 hsi2c@13880000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 hsi2c@138A0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 hsi2c@138B0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13830000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13840000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13850000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13860000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13940000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2c@13950000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 i2s@148E0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 input_booster
+
+dr-xr-xr-x root     root              2015-02-07 08:55 interrupt-controller@10C00000
+
+-r--r--r-- root     root            4 2015-02-07 08:55 interrupt-parent
+
+dr-xr-xr-x root     root              2015-02-07 08:55 iommu-domain_disp0
+
+dr-xr-xr-x root     root              2015-02-07 08:55 iommu-domain_fimc-is
+
+dr-xr-xr-x root     root              2015-02-07 08:55 iommu-domain_mfc
+
+dr-xr-xr-x root     root              2015-02-07 08:55 iommu-domain_mscl
+
+dr-xr-xr-x root     root              2015-02-07 08:55 ion
+
+dr-xr-xr-x root     root              2015-02-07 08:55 lpass@14890000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mali@0x11400000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mct@100B0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mcu_ipc@104B0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mdev_output
+
+dr-xr-xr-x root     root              2015-02-07 08:55 memory
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mfc0@12C30000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 mif_pdata
+
+-r--r--r-- root     root           48 2015-02-07 08:55 model
+
+-r--r--r-- root     root            4 2015-02-07 08:55 model_info-chip
+
+-r--r--r-- root     root            4 2015-02-07 08:55 model_info-hw_rev
+
+-r--r--r-- root     root            4 2015-02-07 08:55 model_info-hw_rev_end
+
+-r--r--r-- root     root            8 2015-02-07 08:55 model_info-platform
+
+-r--r--r-- root     root            8 2015-02-07 08:55 model_info-subtype
+
+dr-xr-xr-x root     root              2015-02-07 08:55 muic
+
+-r--r--r-- root     root            1 2015-02-07 08:55 name
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pd-dispaud@10464080
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pd-g3d@10464060
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pd-isp@10464140
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pd-mfcmscl@10464180
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@104E0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@13750000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@138C0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@138D0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@138E0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@139B0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@139C0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pinctrl@148F0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 power-mode
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pwm-clock-controller@13970000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 pwm@13970000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 reserved-memory
+
+dr-xr-xr-x root     root              2015-02-07 08:55 rtc@101E0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 s2803x@148C0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 s6e88a0_qhd
+
+dr-xr-xr-x root     root              2015-02-07 08:55 sec_thermistor@0
+
+dr-xr-xr-x root     root              2015-02-07 08:55 sec_vib
+
+dr-xr-xr-x root     root              2015-02-07 08:55 secgpio_dvs
+
+dr-xr-xr-x root     root              2015-02-07 08:55 serial@13800000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 shmem@50000000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 sound
+
+dr-xr-xr-x root     root              2015-02-07 08:55 spi@13910000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 spi@13920000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 spi@13930000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 tmuctrl@10030000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 touch_key_en
+
+dr-xr-xr-x root     root              2015-02-07 08:55 tsp_ldo_en
+
+dr-xr-xr-x root     root              2015-02-07 08:55 uart@13800000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 uart@13810000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 uart@13820000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb-switch
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb2phy@135c0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb@13510000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb@13520000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb@13580000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 usb_notifier
+
+dr-xr-xr-x root     root              2015-02-07 08:55 watchdog@101C0000
+
+dr-xr-xr-x root     root              2015-02-07 08:55 wlan
+
+/sys/firmware/devicetree/base: No such file or directory
+

@@ -1,0 +1,36 @@
+﻿-r--r--r-- root     root            4 2015-02-07 08:56 #address-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #size-cells
+
+dr-xr-xr-x root     root              2015-02-07 08:56 cpu@0
+
+dr-xr-xr-x root     root              2015-02-07 08:56 cpu@1
+
+dr-xr-xr-x root     root              2015-02-07 08:56 cpu@2
+
+dr-xr-xr-x root     root              2015-02-07 08:56 cpu@3
+
+dr-xr-xr-x root     root              2015-02-07 08:56 idle-states
+
+-r--r--r-- root     root            5 2015-02-07 08:56 name
+
+-r--r--r-- root     root           14 2015-02-07 08:56 compatible
+
+-r--r--r-- root     root            8 2015-02-07 08:56 cpu-idle-states
+
+-r--r--r-- root     root            4 2015-02-07 08:56 device_type
+
+-r--r--r-- root     root            4 2015-02-07 08:56 name
+
+-r--r--r-- root     root            4 2015-02-07 08:56 reg
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #address-cells
+
+-r--r--r-- root     root            4 2015-02-07 08:56 #size-cells
+
+dr-xr-xr-x root     root              2015-02-07 08:56 mfc_nfw
+
+-r--r--r-- root     root           16 2015-02-07 08:56 name
+
+-r--r--r-- root     root            0 2015-02-07 08:56 ranges
+

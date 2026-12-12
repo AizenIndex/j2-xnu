@@ -1,0 +1,524 @@
+diff --git a/osfmk/arm/arm_init.c b/osfmk/arm/arm_init.c
+index e81af96..87cd312 100644
+--- a/osfmk/arm/arm_init.c
++++ b/osfmk/arm/arm_init.c
+@@ -120,6 +120,27 @@ extern volatile boolean_t arm64_stall_sleep;
+ 
+ extern boolean_t force_immediate_debug_halt;
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++volatile vm_offset_t m3b_fb_va __attribute__((section("__DATA,__data"))) = 0;
++uint32_t m3b_exc_save[16] __attribute__((section("__DATA,__data"))) = {0};
++volatile uint32_t m3b_exc_in_draw __attribute__((section("__DATA,__data"))) = 0;
++
++void
++m3b_draw_bar(uint32_t y0, uint32_t h, uint32_t color)
++{
++	if (y0 >= 475u || h == 0u || (y0 + h) > 475u) {
++		return;
++	}
++	vm_offset_t base = m3b_fb_va ? m3b_fb_va : (vm_offset_t)0x57E05000u;
++	volatile uint32_t *p = (volatile uint32_t *)(base + y0 * 2160u);
++	uint32_t cnt = h * 540u;
++	for (uint32_t i = 0u; i < cnt; i++) {
++		p[i] = color;
++	}
++	__asm__ volatile("dsb sy" ::: "memory");
++}
++#endif
++
+ #define MIN_LOW_GLO_MASK (0x144)
+ 
+ /*
+@@ -150,10 +171,20 @@ arm_init(
+ 	const_boot_args = *args;
+ 	BootArgs = &const_boot_args;
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	/* M3b.3 Canary (b): arm_init() entry (y=300..319 Gold Yellow 0xFFFFD700) via boot_tte 0x57E00000 */
++	m3b_draw_bar(300u, 20u, 0xFFFFD700u);
++#endif
++
+ 	cpu_data_init(&BootCpuData);
+ 
+ 	PE_init_platform(FALSE, args);	/* Get platform expert set up */
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	/* M3b.3 Canary (c): after PE_init_platform(FALSE) (y=330..349 Hot Pink 0xFFFF0099) via boot_tte 0x57E00000 */
++	m3b_draw_bar(330u, 20u, 0xFFFF0099u);
++#endif
++
+ #if __arm64__
+ 	{
+ 		unsigned int    tmp_16k = 0;
+@@ -305,6 +336,18 @@ arm_init(
+ 
+ 	arm_vm_init(xmaxmem, args);
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	/* M3b.3/4 Canary (d): after arm_vm_init() (y=360..379 Turquoise 0xFF00CC99) via fixed full-FB ml_io_map */
++	{
++		vm_offset_t mapped = ml_io_map((vm_offset_t)0x57E05000u,
++		                               round_page((vm_size_t)(960u * 2160u)));
++		if (mapped != 0u) {
++			m3b_fb_va = mapped;
++		}
++	}
++	m3b_draw_bar(360u, 20u, 0xFF00CC99u);
++#endif
++
+ 	uint32_t debugmode;
+ 	if (PE_parse_boot_argn("debug", &debugmode, sizeof(debugmode)) &&
+ 	   ((debugmode & MIN_LOW_GLO_MASK) == MIN_LOW_GLO_MASK))
+@@ -351,6 +394,9 @@ arm_init(
+ 
+ 	/* setup console output */
+ 	PE_init_printf(FALSE);
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	printf("M3b.4 console up\n");
++#endif
+ 
+ #if __arm64__
+ #if DEBUG
+diff --git a/osfmk/arm/locore.s b/osfmk/arm/locore.s
+index 233166b..b474f23 100644
+--- a/osfmk/arm/locore.s
++++ b/osfmk/arm/locore.s
+@@ -323,7 +323,222 @@ $0_from_svc:
+ $0_from_kernel:
+ .endmacro
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++.macro M3B_EXC_DRAW_BODY exc_type
++	mov		r1, #1
++	str		r1, [r0]
++	dsb		sy
++	mov		r0, #\exc_type
++	mov		r1, lr
++.if \exc_type == 0
++	mov		r2, #0
++	mrs		r3, spsr
++.elseif \exc_type == 1
++	mrc		p15, 0, r2, c6, c0, 2		/* IFAR */
++	mrc		p15, 0, r3, c5, c0, 1		/* IFSR */
++.else
++	mrc		p15, 0, r2, c6, c0, 0		/* DFAR */
++	mrc		p15, 0, r3, c5, c0, 0		/* DFSR */
++.endif
++	adr		r8, 109f
++	b		Lm3b_exc_draw_helper
++109:
++	ldmia	sp, {r0-r10}
++110:
++.endm
++
++/*
++ * Stackless, recursion-safe exception visual reporter for M3b.4.
++ * Entry: r0=exc_type (0=undef,1=prefabt,2=dataabt), r1=lr, r2=dfar/ifar/0, r3=dfsr/ifsr/spsr
++ * Preserves sp (&m3b_exc_save[0]) and r8 (return PC); clobbers r0-r7, r9-r10.
++ */
++Lm3b_exc_draw_helper:
++	str		r0, [sp, #44]
++	str		r1, [sp, #48]
++	str		r2, [sp, #52]
++	str		r3, [sp, #56]
++
++	LOAD_ADDR(r9, m3b_fb_va)
++	ldr		r9, [r9]
++	cmp		r9, #0
++	movweq	r9, #0x5000
++	movteq	r9, #0x57E0
++
++	/* Choose band offset, band color, and binary '1' cell color per exc_type */
++	cmp		r0, #0
++	bne		201f
++	movw	r4, #0x2940
++	movt	r4, #0x000F			/* y=460..464 */
++	movw	r6, #0x0033
++	movt	r6, #0xFFFF			/* Crimson band */
++	movw	r10, #0x2244
++	movt	r10, #0xFFFF		/* Undef '1' cells: Coral-Red */
++	b		203f
++201:
++	cmp		r0, #1
++	bne		202f
++	movw	r4, #0x5370
++	movt	r4, #0x000F			/* y=465..469 */
++	movw	r6, #0xFF00
++	movt	r6, #0xFFAA			/* Chartreuse band */
++	movw	r10, #0xFF00
++	movt	r10, #0xFFCC		/* PrefAbt '1' cells: Chartreuse */
++	b		203f
++202:
++	movw	r4, #0x7DA0
++	movt	r4, #0x000F			/* y=470..474 */
++	movw	r6, #0x99FF
++	movt	r6, #0xFF00			/* Sky Blue band */
++	movw	r10, #0xEEFF
++	movt	r10, #0xFF00		/* DataAbt '1' cells: Bright Cyan */
++203:
++	add		r5, r9, r4
++	movw	r7, #2700			/* 540 * 5 px exception band */
++204:
++	str		r6, [r5], #4
++	subs	r7, r7, #1
++	bne		204b
++
++	/* Clear rows y=485..539 (55 * 540 = 29,700 px) to 0xFF0A0C10 */
++	movw	r4, #0xFC30
++	movt	r4, #0x000F			/* 485 * 2160 = 0x000FFC30 */
++	add		r5, r9, r4
++	movw	r6, #0x0C10
++	movt	r6, #0xFF0A
++	movw	r7, #29700
++205:
++	str		r6, [r5], #4
++	subs	r7, r7, #1
++	bne		205b
++
++	/* Draw 3 rows x 32 cells (16 px pitch, 14x14 cell) in y=485..532 */
++	mov		r0, #0				/* row_idx = 0,1,2 */
++206:
++	add		r2, sp, #48
++	ldr		r1, [r2, r0, lsl #2]	/* word = LR / DFAR / DFSR */
++	movw	r4, #0xFC68
++	movt	r4, #0x000F			/* 485 * 2160 + 14 * 4 = 0x000FFC68 */
++	movw	r5, #0x8F70			/* 17 * 2160 = 36,720 */
++	mla		r2, r0, r5, r4
++	add		r2, r9, r2			/* row_fb_base at (x=14, y=485+17*row) */
++
++	mov		r3, #31				/* bit 31..0 MSB first */
++207:
++	mov		r5, #1
++	lsl		r5, r5, r3
++	tst		r1, r5
++	beq		208f
++	mov		r4, r10				/* '1' bit color */
++	b		210f
++208:
++	tst		r3, #4				/* alternating slate per 4-bit nibble */
++	bne		209f
++	movw	r4, #0x3E4A
++	movt	r4, #0xFF34
++	b		210f
++209:
++	movw	r4, #0x2028
++	movt	r4, #0xFF1A
++210:
++	rsb		r5, r3, #31
++	add		r5, r2, r5, lsl #6	/* cell top-left: + (31-bit)*64 bytes */
++	mov		r6, #14				/* 14 scanlines tall */
++211:
++	mov		r7, #14				/* 14 pixels wide */
++212:
++	str		r4, [r5], #4
++	subs	r7, r7, #1
++	bne		212b
++	add		r5, r5, #2048
++	add		r5, r5, #56			/* +2160 - 56 = +2104 to next scanline */
++	subs	r6, r6, #1
++	bne		211b
++
++	subs	r3, r3, #1
++	bge		207b
++
++	add		r0, r0, #1
++	cmp		r0, #3
++	blo		206b
++
++	/* Type marker strip y=535..539 (x=14..523): dim base + highlighted third */
++	movw	r4, #0xA248
++	movt	r4, #0x0011			/* 535 * 2160 + 14 * 4 = 0x0011A248 */
++	add		r2, r9, r4
++	movw	r4, #0x2020
++	movt	r4, #0xFF20
++	mov		r5, r2
++	mov		r6, #5
++213:
++	movw	r7, #510
++214:
++	str		r4, [r5], #4
++	subs	r7, r7, #1
++	bne		214b
++	add		r5, r5, #120		/* 2160 - 510*4 = 120 */
++	subs	r6, r6, #1
++	bne		213b
++
++	ldr		r0, [sp, #44]		/* exc_type */
++	movw	r3, #680			/* 170 px * 4 bytes */
++	mul		r1, r0, r3
++	add		r5, r2, r1
++	mov		r6, #5
++215:
++	mov		r7, #170
++216:
++	str		r10, [r5], #4
++	subs	r7, r7, #1
++	bne		216b
++	movw	r3, #1480			/* 2160 - 170*4 = 1480 */
++	add		r5, r5, r3
++	subs	r6, r6, #1
++	bne		215b
++
++	dsb		sy
++	LOAD_ADDR(r0, m3b_exc_in_draw)
++	mov		r1, #0
++	str		r1, [r0]
++	dsb		sy
++	bx		r8
++
++#elif defined(M3B_CANARY) && (M3B_CANARY >= 3)
++.macro M3B_EXC_DRAW_BODY off_lo, off_hi, c_lo, c_hi
++	ldr		r0, [r0]
++	cmp		r0, #0
++	movweq	r0, #0x5000
++	movteq	r0, #0x57E0
++	movw	r3, #\off_lo
++	movt	r3, #\off_hi
++	add		r0, r0, r3
++	movw	r1, #\c_lo
++	movt	r1, #\c_hi
++	movw	r2, #2700		/* 540 * 5 px band inside rows 460..474 */
++111:
++	str		r1, [r0], #4
++	subs	r2, r2, #1
++	bne		111b
++	dsb		sy
++	ldmia	sp, {r0-r3}
++.endm
++#endif
++
+ LEXT(fleh_undef)
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	LOAD_ADDR(sp, m3b_exc_in_draw)
++	ldr		sp, [sp]
++	cmp		sp, #0
++	bne		110f
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r10}
++	LOAD_ADDR(r0, m3b_exc_in_draw)
++	M3B_EXC_DRAW_BODY 0
++#elif defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r3}
++	LOAD_ADDR(r0, m3b_fb_va)
++	M3B_EXC_DRAW_BODY 0x2940, 0x000F, 0x0033, 0xFFFF
++#endif
+ VERIFY_EXCEPTION_MODE PSR_UND_MODE
+ 	mrs		sp, spsr							// For check the previous mode
+ 	tst		sp, #PSR_TF							// Is it Thumb?
+@@ -835,6 +1050,21 @@ L_kernel_swi_panic_str:
+ 	.globl EXT(fleh_prefabt)
+ 	
+ LEXT(fleh_prefabt)
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	LOAD_ADDR(sp, m3b_exc_in_draw)
++	ldr		sp, [sp]
++	cmp		sp, #0
++	bne		110f
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r10}
++	LOAD_ADDR(r0, m3b_exc_in_draw)
++	M3B_EXC_DRAW_BODY 1
++#elif defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r3}
++	LOAD_ADDR(r0, m3b_fb_va)
++	M3B_EXC_DRAW_BODY 0x5370, 0x000F, 0xFF00, 0xFFAA
++#endif
+ VERIFY_EXCEPTION_MODE PSR_ABT_MODE
+ 	sub		lr, lr, #4
+ 
+@@ -975,6 +1205,21 @@ ELSE_IF_KERNELMODE_EXCEPTION prefabt
+ 	.globl EXT(fleh_dataabt)
+ 	
+ LEXT(fleh_dataabt)
++#if defined(M3B_CANARY) && (M3B_CANARY >= 4)
++	LOAD_ADDR(sp, m3b_exc_in_draw)
++	ldr		sp, [sp]
++	cmp		sp, #0
++	bne		110f
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r10}
++	LOAD_ADDR(r0, m3b_exc_in_draw)
++	M3B_EXC_DRAW_BODY 2
++#elif defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	LOAD_ADDR(sp, m3b_exc_save)
++	stmia	sp, {r0-r3}
++	LOAD_ADDR(r0, m3b_fb_va)
++	M3B_EXC_DRAW_BODY 0x7DA0, 0x000F, 0x99FF, 0xFF00
++#endif
+ VERIFY_EXCEPTION_MODE PSR_ABT_MODE
+ 	sub		lr, lr, #8
+ IF_USERMODE_EXCEPTION dataabt
+@@ -1961,5 +2206,10 @@ LEXT(ExceptionVectorPanic)
+ 
+ LOAD_ADDR_GEN_DEF(mach_trap_table)
+ LOAD_ADDR_GEN_DEF(kern_invalid)
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++LOAD_ADDR_GEN_DEF(m3b_exc_save)
++LOAD_ADDR_GEN_DEF(m3b_fb_va)
++LOAD_ADDR_GEN_DEF(m3b_exc_in_draw)
++#endif
+ 
+ /* vim: set ts=4: */
+diff --git a/osfmk/arm/machine_routines.c b/osfmk/arm/machine_routines.c
+index 83e6075..3228cdb 100644
+--- a/osfmk/arm/machine_routines.c
++++ b/osfmk/arm/machine_routines.c
+@@ -88,6 +88,12 @@ machine_startup(__unused boot_args * args)
+ 
+ 	machine_conf();
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	/* M3b.3 Canary (e): kernel_bootstrap entry (y=390..409 Bright Mint 0xFF00FF88) via ml_io_map VA */
++	extern void m3b_draw_bar(uint32_t y0, uint32_t h, uint32_t color);
++	m3b_draw_bar(390u, 20u, 0xFF00FF88u);
++#endif
++
+ 	/*
+ 	 * Kick off the kernel bootstrap.
+ 	 */
+diff --git a/osfmk/arm/start.s b/osfmk/arm/start.s
+index ced8c0d..cd98984 100644
+--- a/osfmk/arm/start.s
++++ b/osfmk/arm/start.s
+@@ -85,6 +85,24 @@ L_start_cpu_0:
+ 	.align 2
+ 	.globl EXT(_start)
+ LEXT(_start)
++#if defined(M3B_CANARY) && (M3B_CANARY >= 1)
++	/* M3b.1 Canary 1 (MMU OFF): physical breadcrumb 0x26E00010 = 0xC0010001 + 540x60 Violet bar */
++	movw	r1, #0x0010
++	movt	r1, #0x26E0
++	movw	r2, #0x0001
++	movt	r2, #0xC001
++	str	r2, [r1]
++
++	movw	r1, #0x9BC0
++	movt	r1, #0x57E3		/* 0x57E05000 + 100*2160 = 0x57E39BC0 */
++	movw	r4, #0x00FF
++	movt	r4, #0xFF80		/* 0xFF8000FF = Violet (unused by loader) */
++	movw	r2, #32400		/* 540 * 60 pixels */
++1:
++	str	r4, [r1], #4
++	subs	r2, r2, #1
++	bne	1b
++#endif
+ 	// r0 has the boot-args pointer 
+ 	// r1 set to zero
+ 	mov		r1, #0
+@@ -190,6 +208,40 @@ invalidate_tte:
+ 	orr		r11, r7, r6							// make tte entry value
+ 	str		r11, [r5]							// store tte
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 2)
++	/* M3b.2: Map 1 MiB IO sections 0x57E00000..0x57F00000 (FB) and 0x26E00000 (breadcrumbs) in L1 table r4 */
++	movw	r7, #0x0000
++	movt	r7, #0x57E0
++	mov	r5, #ARM_TTE_TYPE_BLOCK
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xFF)
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xFF00)
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xF0000)
++	orr	r5, r5, #ARM_TTE_BLOCK_AP(AP_RWNA)
++	orr	r5, r5, #(ARM_TTE_BLOCK_AP(AP_RWNA) & 0xFF00)
++	orr	r5, r5, #(ARM_TTE_BLOCK_AP(AP_RWNA) & 0xF0000)
++	orr	r5, r5, #ARM_TTE_BLOCK_AF
++	orr	r7, r7, r5
++	movw	r5, #(0x57E * 4)
++	str	r7, [r4, r5]
++	add	r7, r7, #0x00100000
++	movw	r5, #(0x57F * 4)
++	str	r7, [r4, r5]
++
++	movw	r7, #0x0000
++	movt	r7, #0x26E0
++	mov	r5, #ARM_TTE_TYPE_BLOCK
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xFF)
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xFF00)
++	orr	r5, r5, #(ARM_TTE_BLOCK_ATTRINDX(CACHE_ATTRINDX_DISABLE) & 0xF0000)
++	orr	r5, r5, #ARM_TTE_BLOCK_AP(AP_RWNA)
++	orr	r5, r5, #(ARM_TTE_BLOCK_AP(AP_RWNA) & 0xFF00)
++	orr	r5, r5, #(ARM_TTE_BLOCK_AP(AP_RWNA) & 0xF0000)
++	orr	r5, r5, #ARM_TTE_BLOCK_AF
++	orr	r7, r7, r5
++	movw	r5, #(0x26E * 4)
++	str	r7, [r4, r5]
++#endif
++
+ 	// Set up the virtual mapping for the kernel using 1Mb direct section TTE entries
+ 	mov		r7, r8								// Save original phys base
+ 	add		r5, r4, r9, LSR #ARM_TT_L1_SHIFT-2	// convert vaddr to tte pointer
+@@ -368,6 +420,25 @@ join_start:
+ 	dsb											// ensure mmu settings are inplace
+ 	isb											// before moving on
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 2)
++	/* M3b.2 Canary 2 (MMU ON): breadcrumb 0x26E00014 = 0xC0020002 + 540x60 Coral bar */
++	movw	r2, #0x0014
++	movt	r2, #0x26E0
++	movw	r3, #0x0002
++	movt	r3, #0xC002
++	str	r3, [r2]
++
++	movw	r2, #0xE780
++	movt	r2, #0x57E6		/* 0x57E05000 + 200*2160 = 0x57E6E780 */
++	movw	r3, #0x4500
++	movt	r3, #0xFFFF		/* 0xFFFF4500 = Coral (unused by loader) */
++	movw	r7, #32400		/* 540 * 60 pixels */
++3:
++	str	r3, [r2], #4
++	subs	r7, r7, #1
++	bne	3b
++#endif
++
+ #if __ARM_VFP__
+ 	// Initialize the VFP coprocessors.
+ 	mrc		p15, 0, r2, c1, c0, 2				// read coprocessor control register
+@@ -412,6 +483,19 @@ join_start_1:
+ 	fmxr	fpscr, r2							// set fpscr
+ #endif	/* __ARM_VFP__ */
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	/* M3b.3 Canary (a): after VFP enable, pre-arm_init (y=270..289 Royal Blue 0xFF0055FF) via 0x57E00000 IO section */
++	movw	r2, #0x3620
++	movt	r2, #0x57E9		/* 0x57E05000 + 270*2160 = 0x57E93620 */
++	movw	r3, #0x55FF
++	movt	r3, #0xFF00		/* 0xFF0055FF = Royal Blue */
++	movw	r7, #10800		/* 540 * 20 pixels */
++4:
++	str	r3, [r2], #4
++	subs	r7, r7, #1
++	bne	4b
++#endif
++
+ 	mov		r7, #0								// Set stack frame 0
+ 	bx		lr
+ 
+diff --git a/osfmk/kern/debug.c b/osfmk/kern/debug.c
+index 313c979..8485078 100644
+--- a/osfmk/kern/debug.c
++++ b/osfmk/kern/debug.c
+@@ -489,6 +489,10 @@ void
+ DebuggerWithContext(unsigned int reason, void *ctx, const char *message,
+ 	uint64_t debugger_options_mask)
+ {
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	extern void m3b_draw_bar(uint32_t y0, uint32_t h, uint32_t color);
++	m3b_draw_bar(435u, 15u, 0xFFCC66FFu);
++#endif
+ 	spl_t previous_interrupts_state;
+ 	boolean_t old_doprnt_hide_pointers = doprnt_hide_pointers;
+ 
+@@ -636,6 +640,11 @@ panic_trap_to_debugger(const char *panic_format_str, va_list *panic_args, unsign
+ {
+ #pragma clang diagnostic pop
+ 
++#if defined(M3B_CANARY) && (M3B_CANARY >= 3)
++	extern void m3b_draw_bar(uint32_t y0, uint32_t h, uint32_t color);
++	m3b_draw_bar(435u, 15u, 0xFFCC66FFu);
++#endif
++
+ 	if (ml_wants_panic_trap_to_debugger()) {
+ 		ml_panic_trap_to_debugger(panic_format_str, panic_args, reason, ctx, panic_options_mask, panic_caller);
+ 

@@ -1,0 +1,60 @@
+﻿major minor  #blocks  name
+
+
+
+ 253        0     524288 vnswap0
+
+ 179        0    7634944 mmcblk0
+
+ 179        1       4096 mmcblk0p1
+
+ 179        2       4096 mmcblk0p2
+
+ 179        3      20480 mmcblk0p3
+
+ 179        4       8192 mmcblk0p4
+
+ 179        5       4096 mmcblk0p5
+
+ 179        6       4096 mmcblk0p6
+
+ 179        7       4096 mmcblk0p7
+
+ 259        0       4096 mmcblk0p8
+
+ 259        1       8192 mmcblk0p9
+
+ 259        2      13312 mmcblk0p10
+
+ 259        3      15360 mmcblk0p11
+
+ 259        4       8192 mmcblk0p12
+
+ 259        5       4096 mmcblk0p13
+
+ 259        6      40960 mmcblk0p14
+
+ 259        7       4096 mmcblk0p15
+
+ 259        8       4096 mmcblk0p16
+
+ 259        9       1024 mmcblk0p17
+
+ 259       10      12288 mmcblk0p18
+
+ 259       11       3072 mmcblk0p19
+
+ 259       12    2359296 mmcblk0p20
+
+ 259       13     204800 mmcblk0p21
+
+ 259       14      40960 mmcblk0p22
+
+ 259       15    4853760 mmcblk0p23
+
+ 179       24       4096 mmcblk0rpmb
+
+ 179       16       4096 mmcblk0boot1
+
+ 179        8       4096 mmcblk0boot0
+

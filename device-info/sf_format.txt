@@ -1,0 +1,59 @@
+﻿
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[1x1], default-format=1, 
+transform-hint=00, FIFO(0)={}
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[1x1], default-format=1, 
+transform-hint=00, FIFO(0)={}
+      layerStack=   0, z=    21000, pos=(-210,0), size=( 960, 960), crop=( 210,   0, 750, 960), isOpaque=1, 
+invalidate=1, alpha=0xff, flags=0x00000003, tr=[1.00, 0.00][0.00, 1.00]
+      format= 2, activeBuffer=[ 960x 960: 960,  2], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[960x960], 
+default-format=2, transform-hint=00, FIFO(0)={}
+            >[00:0xb4842100] state=ACQUIRED, 0xb48440c0 [ 960x 960: 960,  2]
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[810x1440], 
+default-format=1, transform-hint=00, FIFO(0)={}
+      format= 0, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[810x1440], 
+default-format=1, transform-hint=00, FIFO(0)={}
+      layerStack=   0, z=    21020, pos=(0,0), size=( 540, 960), crop=(   0,   0, 540, 960), isOpaque=0, invalidate=1, 
+alpha=0xff, flags=0x00000001, tr=[1.00, 0.00][0.00, 1.00]
+      format= 1, activeBuffer=[ 540x 960: 544,  1], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[540x960], 
+default-format=1, transform-hint=00, FIFO(0)={}
+             [00:0xb60df600] state=FREE    , 0xb48447a0 [ 540x 960: 544,  1]
+             [01:0xb4842080] state=FREE    , 0xb606d980 [ 540x 960: 544,  1]
+            >[02:0xb4842300] state=ACQUIRED, 0xb48445c0 [ 540x 960: 544,  1]
+      format= 1, activeBuffer=[   0x   0:   0,  0], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[1x1], default-format=1, 
+transform-hint=00, FIFO(0)={}
+      layerStack=   0, z=   151000, pos=(0,0), size=( 540, 960), crop=(   0,   0, 540, 960), isOpaque=0, invalidate=1, 
+alpha=0xff, flags=0x00000000, tr=[1.00, 0.00][0.00, 1.00]
+      format= 1, activeBuffer=[ 540x 960: 544,  1], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[540x960], 
+default-format=1, transform-hint=00, FIFO(0)={}
+             [00:0xb4842380] state=FREE    , 0xb4844660 [ 540x 960: 544,  1]
+            >[01:0xb60df800] state=ACQUIRED, 0xb606db60 [ 540x 960: 544,  1]
+    [  0,   0, 540, 960]
+      layerStack=   0, z=1073741825, pos=(0,0), size=( 540, 960), crop=(   0,   0,  -1,  -1), isOpaque=1, 
+invalidate=1, alpha=0xff, flags=0x00000002, tr=[1.00, 0.00][0.00, 1.00]
+      format= 2, activeBuffer=[ 540x 960: 544,  1], queued-frames=0, mRefreshPending=0
+            -BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[540x960], 
+default-format=2, transform-hint=00, FIFO(0)={}
+            >[00:0xb60df880] state=ACQUIRED, 0xb606d660 [ 540x 960: 544,  1]
+             [01:0xb60df900] state=FREE    , 0xb606d700 [ 540x 960: 544,  1]
+             [02:0xb60dfa00] state=FREE    , 0xb606d840 [ 540x 960: 544,  1]
+Displays (1 entries)
++ DisplayDevice: Built-in Screen
+   type=0, hwcId=0, layerStack=4294967295, ( 540x 960), ANativeWindow=0xb6099008, orient= 0 (type=00000000), 
+flips=5596, isSecure=1, secureVis=0, powerMode=0, activeConfig=0, numLayers=0
+   v:[0,0,540,960], f:[0,0,540,960], 
+s:[0,0,540,960],transform:[[1.000,0.000,-0.000][0.000,1.000,-0.000][0.000,0.000,1.000]]
+-BufferQueue mMaxAcquiredBufferCount=1, mDequeueBufferCannotBlock=0, default-size=[540x960], default-format=1, 
+transform-hint=00, FIFO(0)={}
+ [00:0xb60df480] state=FREE    , 0xb606d340 [ 540x 960: 544,  1]
+ [01:0xb60df500] state=FREE    , 0xb606d3e0 [ 540x 960: 544,  1]
+>[02:0xb60df980] state=ACQUIRED, 0xb606d8e0 [ 540x 960: 544,  1]
+
+

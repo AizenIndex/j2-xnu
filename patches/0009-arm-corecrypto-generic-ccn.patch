@@ -1,0 +1,8 @@
+diff --git a/osfmk/conf/files.arm b/osfmk/conf/files.arm
+--- a/osfmk/conf/files.arm
++++ b/osfmk/conf/files.arm
+@@ -76,4 +76,4 @@ osfmk/arm/monotonic_arm.c optional monotonic
+ 
+ # Support for early_random()
+-osfmk/corecrypto/ccn/src/arm/ccn_set.s	standard
++osfmk/corecrypto/ccn/src/ccn_set.c	standard

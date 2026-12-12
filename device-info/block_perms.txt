@@ -1,0 +1,46 @@
+﻿brw------- root     root     179,   1 2015-02-07 07:07 mmcblk0p1
+
+brw------- root     root     259,   2 2015-02-07 07:07 mmcblk0p10
+
+brw------- root     root     259,   3 2015-02-07 07:07 mmcblk0p11
+
+brw------- root     root     259,   4 2015-02-07 07:07 mmcblk0p12
+
+brw------- root     root     259,   5 2015-02-07 07:07 mmcblk0p13
+
+brw-rw---- system   radio    259,   6 2015-02-07 07:07 mmcblk0p14
+
+brw------- root     root     259,   7 2015-02-07 07:07 mmcblk0p15
+
+brw------- root     root     259,   8 2015-02-07 07:07 mmcblk0p16
+
+brw-rw---- system   system   259,   9 2015-02-07 08:55 mmcblk0p17
+
+brw------- root     root     259,  10 2015-02-07 07:07 mmcblk0p18
+
+brw------- root     root     259,  11 2015-02-07 07:07 mmcblk0p19
+
+brw------- root     root     179,   2 2015-02-07 07:07 mmcblk0p2
+
+brw------- root     root     259,  12 2015-02-07 07:07 mmcblk0p20
+
+brw------- root     root     259,  13 2015-02-07 07:07 mmcblk0p21
+
+brw------- root     root     259,  14 2015-02-07 07:07 mmcblk0p22
+
+brw------- root     root     259,  15 2015-02-07 07:07 mmcblk0p23
+
+brw------- root     root     179,   3 2015-02-07 07:07 mmcblk0p3
+
+brw------- root     root     179,   4 2015-02-07 07:07 mmcblk0p4
+
+brw------- root     root     179,   5 2015-02-07 07:07 mmcblk0p5
+
+brw------- root     root     179,   6 2015-02-07 07:07 mmcblk0p6
+
+brw------- root     root     179,   7 2015-02-07 07:07 mmcblk0p7
+
+brw------- root     root     259,   0 2015-02-07 07:07 mmcblk0p8
+
+brw-rw---- system   system   259,   1 2015-02-07 07:08 mmcblk0p9
+

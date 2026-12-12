@@ -1,0 +1,179 @@
+#!/usr/bin/env bash
+# Bash port of CMU doconf (1987) for Linux builds without csh.
+
+prog=$(basename "$0")
+OBJDIR="../BUILD"
+SOURCEDIR="."
+CONFIG_DIR="${OBJROOT}/SETUP/config"
+MASTER_CONF_DIR="."
+
+doconfig=""
+beverbose=""
+MACHINE=""
+profile=""
+SOC_CONFIG=""
+
+while [ $# -ge 1 ]; do
+    case "$1" in
+        -c|-config)
+            doconfig=1
+            ;;
+        -cpu)
+            [ $# -lt 2 ] && { echo "${prog}: missing argument to $1"; exit 1; }
+            MACHINE="$2"; shift
+            ;;
+        -soc)
+            [ $# -lt 2 ] && { echo "${prog}: missing argument to $1"; exit 1; }
+            SOC_CONFIG="$2"; shift
+            ;;
+        -d)
+            [ $# -lt 2 ] && { echo "${prog}: missing argument to $1"; exit 1; }
+            OBJDIR="$2"; shift
+            ;;
+        -m)
+            [ $# -lt 2 ] && { echo "${prog}: missing argument to $1"; exit 1; }
+            MASTER_CONF_DIR="$2"; shift
+            ;;
+        -s)
+            [ $# -lt 2 ] && { echo "${prog}: missing argument to $1"; exit 1; }
+            SOURCEDIR="$2"; shift
+            ;;
+        -verbose)
+            beverbose=1
+            ;;
+        -p|-profile)
+            profile=1
+            ;;
+        -*)
+            echo "${prog}: $1: unknown switch"
+            exit 1
+            ;;
+        *)
+            break
+            ;;
+    esac
+    shift
+done
+
+if [ $# -eq 0 ]; then
+    set -- GENERIC
+fi
+
+if [ -z "$MACHINE" ]; then
+    echo "${prog}: MACHINE not set"
+    exit 1
+fi
+
+cpu=$(echo "$MACHINE" | tr 'A-Z' 'a-z')
+ID=$(echo "$MACHINE" | tr 'a-z' 'A-Z')
+MASTER_DIR="${MASTER_CONF_DIR}"
+MASTER="${MASTER_DIR}/MASTER"
+MASTER_CPU="${MASTER}.${cpu}"
+MASTER_CPU_PER_SOC="${MASTER}.${cpu}.${SOC_CONFIG}"
+if [ -n "$SOC_CONFIG" ] && [ -f "$MASTER_CPU_PER_SOC" ]; then
+    MASTER_CPU="${MASTER_CPU_PER_SOC}"
+fi
+
+for SYS in "$@"; do
+    SYSID="${SYS}_${ID}"
+    SYSCONF="${OBJDIR}/config.${SYSID}"
+    BLDDIR="${OBJDIR}"
+    if [ -n "$beverbose" ]; then
+        echo "[ generating $SYSID from $MASTER_DIR/MASTER{,.$cpu}{,.local} ]"
+    fi
+    { echo "+$SYS" | cat "$MASTER" "$MASTER_CPU" - "$MASTER" "$MASTER_CPU"; } \
+    | sed -n \
+        -e "/^+/{" \
+           -e "s;[-+];#&;gp" \
+              -e 't loop' \
+           -e ': loop' \
+           -e 'n' \
+           -e '/^#/b loop' \
+           -e '/^$/b loop' \
+           -e 's;^\([^#]*\).*#[ 	]*<\(.*\)>[ 	]*$;\2#\1;' \
+              -e 't not' \
+           -e 's;\([^#]*\).*;#\1;' \
+              -e 't not' \
+           -e ': not' \
+           -e 's;[ 	]*$;;' \
+           -e 's;^\!\(.*\);\1#\!;' \
+           -e 'p' \
+              -e 't loop' \
+           -e 'b loop' \
+        -e '}' \
+        -e "/^[^#]/d" \
+        -e 's;	; ;g' \
+        -e "s;^# *\([^ ]*\)[ ]*=[ ]*\[\(.*\)\].*;\1#\2;p" \
+    | awk '-F#' '
+part == 0 && $1 != "" {
+	m[$1]=m[$1] " " $2;
+	next;
+}
+part == 0 && $1 == "" {
+	for (i=NF;i>1;i--){
+		s=substr($i,2);
+		c[++na]=substr($i,1,1);
+		a[na]=s;
+	}
+	while (na > 0){
+		s=a[na];
+		d=c[na--];
+		if (m[s] == "") {
+			f[s]=d;
+		} else {
+			nx=split(m[s],x," ");
+			for (j=nx;j>0;j--) {
+				z=x[j];
+				a[++na]=z;
+				c[na]=d;
+			}
+		}
+	}
+	part=1;
+	next;
+}
+part != 0 {
+	if ($1 != "") {
+		n=split($1,x,",");
+		ok=0;
+		for (i=1;i<=n;i++) {
+			if (f[x[i]] == "+") {
+				ok=1;
+			}
+		}
+		if (NF > 2 && ok == 0 || NF <= 2 && ok != 0) {
+			print $2;
+		}
+	} else {
+		print $2;
+	}
+}
+' > "${SYSCONF}.new"
+
+    if [ ! -s "${SYSCONF}.new" ]; then
+        echo "${prog}: ${SYSID}: no such configuration in $MASTER_DIR/MASTER{,.$cpu}"
+        rm -f "${SYSCONF}.new"
+    fi
+
+    echo 'builddir	"."' >> "${SYSCONF}.new"
+    echo 'objectdir	"'"${OBJDIR}"'"' >> "${SYSCONF}.new"
+    echo 'sourcedir	"'"${SRCROOT}"'"' >> "${SYSCONF}.new"
+
+    if [ -f "$SYSCONF" ]; then
+        diff "$SYSCONF" "${SYSCONF}.new" || true
+        rm -f "${SYSCONF}.old"
+        mv "$SYSCONF" "${SYSCONF}.old"
+    fi
+    rm -f "$SYSCONF"
+    mv "${SYSCONF}.new" "$SYSCONF"
+    if [ -n "$doconfig" ]; then
+        if [ -n "$beverbose" ]; then
+            echo "[ configuring $SYSID ]"
+        fi
+        if [ -n "$profile" ]; then
+            "$CONFIG_DIR/config" -c "$SOURCEDIR" -p "$SYSCONF"
+        else
+            "$CONFIG_DIR/config" -c "$SOURCEDIR" "$SYSCONF"
+        fi
+    fi
+done

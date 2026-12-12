@@ -1,0 +1,44 @@
+wsl.exe : sudo: a password is required
+
+At line:1 char:218
+
++ ... tall_$ts.log"; & wsl -d Ubuntu -- sudo -n apt-get update 2>&1 | Tee-O ...
+
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (sudo: a password is required:String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+wsl.exe : sudo: a password is required
+
+At line:1 char:294
+
++ ... ePath $log; & wsl -d Ubuntu -- sudo -n apt-get install -y gcc-arm-non ...
+
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (sudo: a password is required:String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+wsl.exe : bash: line 1: arm-none-eabi-gcc: command not found
+
+At line:1 char:423
+
++ ... og -Append; & wsl -d Ubuntu -- bash -c "arm-none-eabi-gcc --version;  ...
+
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (bash: line 1: a...mmand not found:String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+bash: line 1: arm-none-eabi-objdump: command not found
+

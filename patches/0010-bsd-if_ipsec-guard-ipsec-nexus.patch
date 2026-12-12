@@ -1,0 +1,15 @@
+diff --git a/bsd/net/if_ipsec.c b/bsd/net/if_ipsec.c
+--- a/bsd/net/if_ipsec.c
++++ b/bsd/net/if_ipsec.c
+@@ -385,7 +385,11 @@ ipsec_if_needs_netagent(ifnet_t interface)
+ 		return (FALSE);
+ 	}
+ 
++#if IPSEC_NEXUS
+ 	return (pcb->ipsec_needs_netagent == true);
++#else
++	return (FALSE);
++#endif
+ }
+ 
+ static errno_t

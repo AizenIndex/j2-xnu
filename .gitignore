@@ -1,0 +1,79 @@
+# Boot, recovery, and partition images
+*.img
+BOOT_*
+stock-boot*
+*.tar
+*.tar.md5
+*.tar.gz
+*.zip
+backups/
+device-info/cpuinfo.txt
+
+# Samsung bootloader dumps, strings, and disassembly
+sboot.bin
+*.sboot*
+logs/sboot_*
+logs/*sboot*
+logs/phase2_backup_inspect_*
+logs/phase2_check_d_drive_and_rec_*
+logs/phase2_workspace_audit_*
+
+# Apple firmware, userland, and device-specific images
+*.ipsw
+*.ipa
+*.dmg
+*.pkg
+*.im4p
+*.img4
+*.dfu
+
+# Build outputs and compiler/assembler artifacts
+/build/
+/src/m1/build/
+/src/m2/build/
+/src/milestone0/empty_rd/
+/src/milestone0/unpacked/
+*.o
+*.a
+*.elf
+*.bin
+*.macho
+*.disasm
+*.readelf
+*.dtb
+*.dtbo
+
+# Media, videos, and screenshots
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+
+# Samsung kernel source and external kernel patches
+kernel_src/
+*kernel_src*
+
+# Toolchain binaries and third-party tool clones
+toolchain/
+*-toolchain/
+/src/tools/apple-libdispatch/
+/src/tools/cctools-port/
+/src/tools/ld64/
+/src/xnu-3789.70.16/
+
+# Reference external clones (keep URLs/notes only, never clone trees in repo)
+*uniloader*
+*xnu-j1xlte*
+*kOtusin*
+
+# OS / Python / temporary artifacts
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+*.swp
